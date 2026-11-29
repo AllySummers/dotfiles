@@ -16,35 +16,46 @@ For an open PR, use its current remote head. For a proposed PR, use the requeste
 
 ## Structure the PR body
 
-Use a short, specific PR title. Always start the body with `## Overview`. Summarize what changes for the user, caller, or maintainer. A sentence is enough for a single outcome. Use a short paragraph, a few bullets, or a sentence followed by bullets when distinct outcomes are easier to scan. Each bullet should add something the opening hasn't already said.
+Use a short, specific PR title. Always start the body with `## Overview`. Say what changes for the user, caller, or maintainer, and include the reason here when it fits naturally. If this already gives the reviewer what they need, the overview can stand alone.
 
-Put `### Why?` directly after the overview text. Explain who encounters the problem, what happens today, and why it matters. For preparatory work, name the constraint or the next change it enables. Even a small fix gets a rationale. Give the reader the context they would have missed in standup.
+Prefer bullets throughout the PR description. Give each distinct outcome, decision, or test scenario its own bullet so a reviewer can scan them. Use a sentence or short paragraph when it reads more clearly, such as for a single change or a decision whose rationale belongs in the same thought.
 
-Follow with `### Approach` when someone could follow the diff and still wonder why this implementation was chosen. Name the decision and the constraint or tradeoff that shaped it. Mention an alternative if knowing why it fell short helps the reviewer assess the choice. If a discussion settled the question or documented behavior shaped the design, summarize the relevant point and link directly to the comment, decision record, or docs section. The explanation should make sense without opening the link. One or two sentences usually suffice. If the reason fits naturally under `Why?` or an existing template heading, keep it there.
+Add an optional section only when it answers a distinct review question. When applicable, use this order:
 
-For a visible change, place `### Screenshots` after the rationale and any approach. Follow with `### Testing` when there is useful coverage or validation to explain. Put actionable `### Rollout` notes or a specific `### Feedback wanted` question at the end when relevant.
+- `### Why?` — What context would someone who missed the discussion need? Explain the problem and its impact, or the constraint that makes preparatory work necessary. Include this heading when the motivation needs more room than the overview gives it.
+- `### Approach` — Which decision would still need explaining after reading the diff? Give the constraint or tradeoff that shaped it. If a discussion or document informed the choice, summarize the relevant point and link to it. A decision that fits naturally alongside the rationale can go there.
+- `### Screenshots` — What is easier to see than describe? Place the media beside the behavior it illustrates, or give it this heading when that makes it easier to find.
+- `### Testing` — What do the tests or observations establish about this change? Include the scenarios, results, or limits that help someone judge the behavior. One sentence can be enough.
+- `### Rollout` — What does someone have to do to release this change? Include concrete manual steps established by the change or release plan, such as setting a required environment variable before deployment. Omit work the pipeline handles, including CI-managed database migrations.
+- `### Feedback wanted` — What specific decision do you need from the reviewer? A short question can also sit beside the choice it concerns.
 
-Keep `## Overview` first even when the repo template begins elsewhere. Use it for a template's summary prompt if the heading name is flexible. After it, fill the sections the template or existing description asks for, preserving required headings, their relative order, checklists, and automation markers. A required `## Motivation` or `## Validation` can serve the same purpose as `### Why?` or `### Testing`. Add sections where they supply missing context. Preserve the author's wording, links, and media. Flag missing required facts with a visible TODO and omit inapplicable optional sections where permitted.
+Keep `## Overview` first even when the repo template begins elsewhere. Use it for the template's summary if the name is flexible. Fill the sections the template requires and any the author explicitly requests. Preserve required headings, their relative order, checklists, and automation markers. A required `## Motivation` or `## Validation` can carry the rationale or testing evidence. Flag missing required facts with a visible TODO.
 
-Keep file tours and chronological lists of edits out of the overview. If reviewers have a decision to make, `Feedback wanted` can give them the specific question, such as “Should Back restore the filter after the saved view has been deleted?” A brief question can also sit beside the choice it concerns.
+Keep unresolved review findings and their reproductions in the review thread. Before adding or retaining a finding as testing, validation, or a pre-deploy step, ask whether you would include it without the comment. The intended behavior may warrant a manual check, the author or team may have requested one, or the release plan may require an action. Reproducing a reported issue alone establishes neither a validation requirement nor a release step. A generic manual-testing checkbox in a template supplies no additional reason to include it.
+
+Write each outstanding manual check or release step once as a GitHub task item (`- [ ]`). For a check, name the action and the observable result that would count as success. Use Testing or Validation for behavior checks and Rollout for release steps. If a required template checklist already covers the task, use that entry. Mark it `- [x]` only when completion is confirmed.
+
+When revising an existing description, keep the author's useful wording, links, and media. Merge or remove optional headings when their content fits elsewhere. Give each point one home.
+
+For any link to a file in the PR, use the head repository and branch name in the URL so the link follows new pushes. Update retained commit-pinned file links to that branch when revising the description.
 
 ## Choose the detail that helps review this change
 
 - **Product or UI.** Name the user's task and show the visible change with a screenshot. For a comparison, show the same state before and after with short captions, in standalone blocks. A short recording can show motion, focus, or a sequence. Preserve existing media and describe only what it shows. Reserve a visible media TODO for a capture the author requested or the repo requires. When a further capture might help, suggest it in the handoff and let the draft stand on the evidence available.
 - **API or tooling.** Explain what the caller can now do or rely on. A single invocation, input/output pair, or sentence about a default may be enough. Include compatibility, failure behavior, or migration steps when they affect an actual consumer.
-- **Internal or staged work.** Name the concrete maintenance problem or the work this enables. Explain a surprising dependency or sequencing constraint. A rollout section earns its place when someone has to act.
+- **Internal or staged work.** Name the concrete maintenance problem or the work this enables. Explain a surprising dependency or sequencing constraint.
 - **Performance or investigation.** Lead with what the finding means for the affected workload. Give the baseline, result, and relevant conditions next. Link the detailed benchmark or put it in a collapsible `<details>` block when reviewers need to inspect it. Introduce a large table or code sample only after the reader knows the question it answers.
 
 ## Interpret the evidence
 
-Add `Testing` when a brief account of the coverage helps someone judge the change. Read the relevant tests, including existing ones. In a sentence or two, describe the main scenarios they exercise and what they check about the changed behavior. Mention the test layer or environment when it affects what the test can establish. For example, reading rows back from Postgres checks the stored data. Link to the specific test when it would help the reviewer inspect the cases.
+Add `Testing` when a brief account of the coverage helps someone judge the change. Read the relevant tests, including existing ones. Summarize the scenarios they exercise and what they check about the changed behavior. Omit routine links to test files. Mention the test layer or environment when it affects what the test can establish. For example, reading rows back from Postgres checks the stored data.
 
-Use the same `Testing` section for validation, including an observed manual result, benchmark, or unusual CI finding. Give the scenario, what happened, what that establishes, and any limit that matters. A template's required `Validation` section can hold both coverage and observations. If the template requires separate fields for both, put coverage under Testing and observed results under Validation. Leave routine lint, build, typecheck, test counts, and green CI results in CI. Include manual steps only when requested or when the reviewer needs a particular setup to assess the change themselves.
+Use the same `Testing` section for validation, including an observed manual result, benchmark, or unusual CI finding. Give the scenario, what happened, what that establishes, and any limit that matters. When behavior is hard to cover automatically and a manual check is useful, put the outstanding check here with its expected observable result. A template's `Validation` section can hold both coverage and manual checks. If it requires separate fields, put automated coverage under Testing and manual checks and observed results under Validation. Leave routine lint, build, typecheck, test counts, and green CI results in CI.
 
 Describe an assertion in the present tense (“the test checks…”). Claim a run outcome only when there is evidence of that run. Attribute supplied results you did not observe. Mention a gap when it affects the decision, such as an end-to-end test that exercises the checkout UI with a simulated payment response.
 
 ## Finish the draft
 
-Read the rationale as if you had missed the discussion. Could you explain why the problem is worth fixing? Does the body tell you what success looks like and why the team made any surprising choice? For examples with and without repo templates, see [sample descriptions](references/examples.md).
+Read the draft as if you had missed the discussion. Can you tell why the change is worth making? For each optional section, ask “What would the reviewer lose if I removed this?” Cut repeated points. If one useful detail remains and it reads naturally elsewhere, move it there. For examples ranging from a one-sentence overview to a design tradeoff, see [sample descriptions](references/examples.md).
 
 Draft in chat or publish as requested. For an authorized remote edit, recheck the base, head, and existing body, preserve concurrent edits, and verify the saved text. Follow the applicable disclosure instructions. Call out any unresolved factual question or visible placeholder in the handoff.

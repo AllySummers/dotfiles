@@ -9,11 +9,7 @@ These fictional drafts assume the stated facts are supported. The bold text is t
 ```markdown
 ## Overview
 
-Redirected search results now contain plain filenames.
-
-### Why?
-
-Scripts read each line as a filename. A color code embedded in a name can make a valid file impossible to open.
+Redirected search results now omit terminal color codes so scripts can open the filename on each line.
 ```
 
 ## A UI decision a reviewer can see
@@ -50,7 +46,8 @@ TODO screenshot: the same list with the original Owner filter selected
 
 ### Testing
 
-The end-to-end tests open a report from an owner-filtered list, go Back, and check both the selected owner and the visible reports. A separate case opens Reports from the main navigation and checks that all owners are shown.
+- One end-to-end test opens a report from an owner-filtered list, goes Back, and checks both the selected owner and the visible reports.
+- Another opens Reports from the main navigation and checks that reports from all owners appear.
 ```
 
 ## A caller needs one example
@@ -80,17 +77,12 @@ When the export queue fills up, clients receive a 429 but have no way to tell ho
 ```markdown
 ## Overview
 
-The browser receives each batch of CSV rows as it becomes available.
-
-### Why?
-
-Large exports previously buffered every row before sending any data. Users waited for the entire query before they saw their download start.
+Large CSV downloads now start as soon as the first batch of rows is ready, so users spend less time waiting for the download to begin.
 
 ### Testing
 
-The integration test pauses the second batch and checks that the client can already read rows from the first.
-
-On the same 10,000-row staging export, the first bytes arrived after 0.7 seconds, down from 4.2 seconds. This measures the initial wait. Total download time is still an open question.
+- The integration test pauses the second batch and checks that the client can already read rows from the first.
+- On the same 10,000-row staging export, the first bytes arrived after 0.7 seconds, down from 4.2 seconds. Total download time is still an open question.
 ```
 
 ## A design tradeoff in internal tooling
@@ -114,6 +106,26 @@ A database per job isolates the jobs that run concurrently. Tests within a job r
 ### Testing
 
 The integration test opens two job databases and creates a report in each. After it runs cleanup for the first job, it queries Postgres to check that the second job's report is still there.
+```
+
+## A manual check and a pre-deploy step
+
+**Send password resets through the transactional email provider**
+
+```markdown
+## Overview
+
+Password reset emails now use the transactional provider so they can still go out when bulk campaigns are paused.
+
+### Testing
+
+The integration test checks the reset URL using a fake mail transport.
+
+- [ ] Request a password reset for a staging account and confirm the link in the delivered email opens the reset form.
+
+### Rollout
+
+- [ ] Before deploying the mail worker, set `MAIL_API_KEY` in its production environment using the transactional provider's credential.
 ```
 
 ## Short Testing sections
