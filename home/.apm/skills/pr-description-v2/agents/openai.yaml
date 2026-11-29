@@ -1,0 +1,7 @@
+interface:
+  display_name: "PR Description v2"
+  short_description: "Explain why a PR matters and what the evidence shows"
+  default_prompt: "Use $pr-description-v2 to write a reviewer-friendly title and description for this change."
+
+policy:
+  allow_implicit_invocation: false
