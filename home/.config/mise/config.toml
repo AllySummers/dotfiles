@@ -92,6 +92,7 @@ pipx = "latest"
 go = "latest"
 
 # cli utilities
+"github:julienXX/terminal-notifier" = { version = "3.1.0", os = ["macos"] }
 delta = "latest"
 ripgrep = "latest"
 bat = "latest"
