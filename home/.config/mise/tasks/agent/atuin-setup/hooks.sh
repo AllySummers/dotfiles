@@ -17,6 +17,7 @@ if [[ $(uname -s) == Darwin && -d /Applications/Claude.app ]]; then
 fi
 
 atuin setup --only --no-import --agent-history --agents claude-code,codex,copilot
+mise --cd "$HOME" run agent:codex-hooks-setup
 
 # Append the disclosure handler without replacing Atuin or user hook arrays.
 # SessionStart in the source only carries the rendered command, and the script

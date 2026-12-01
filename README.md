@@ -61,9 +61,9 @@ a missing match stays unknown. Claude's source keeps the command under
 `SessionStart` only so the hook installer can copy the rendered command; the
 script returns nothing for that event.
 
-Codex and Claude settings are merged, and merges never delete keys, so their
-sources set events earlier versions used to empty arrays. Codex asks you to
-trust the new `PostToolUse` hook in `/hooks`.
+The setup appends Codex's disclosure hook and macOS VS Code completion hook to
+`~/.codex/hooks.json` alongside installed hooks. Review and trust the new hooks
+in Codex Settings → Hooks or in the CLI with `/hooks`.
 
 Observations include available session, agent, prompt, turn, and tool-call IDs.
 They identify the reported model for that observation, not a hidden revision or
