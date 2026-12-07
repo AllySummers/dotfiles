@@ -1,4 +1,16 @@
 {
   "update.mode": "silentlyApplyOnQuit",
-  "workbench.colorTheme": "Default Dark Modern"
+  "workbench.colorTheme": "Default Dark Modern",
+  "terminal.integrated.env.linux": {
+    "EDITOR": "cursor --wait",
+    "VISUAL": "cursor --wait"
+  },
+  "terminal.integrated.env.osx": {
+    "EDITOR": "cursor --wait",
+    "VISUAL": "cursor --wait"
+  },
+  "terminal.integrated.env.windows": {
+    "EDITOR": "cursor --wait",
+    "VISUAL": "cursor --wait"
+  }
 }

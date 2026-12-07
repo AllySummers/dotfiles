@@ -16,6 +16,13 @@ My personal dotfiles, managed with [mise](https://mise.jdx.dev) `[dotfiles]`.
 
 `mise run dotfiles:agent:setup --force` forwards `--force` to APM setup. Context7’s `ctx7` CLI installs on first use through mise; its setup may open a browser for authentication.
 
+## Graphify and Open Code Review
+
+Run `mise run dotfiles:apm:setup` to deploy both skills alongside the other review skills and apply OCR's telemetry setting. Start a new agent session to pick up the skills. Mise installs the pinned CLIs on first use.
+
+- **Graphify** uses local code parsing with model backends disabled. Run `graphify extract . --code-only` to create `graphify-out/`, then use `graphify explain`, `graphify affected`, or `graphify path` to explore it. This uses the open-source CLI without a Graphify account or subscription.
+- **Open Code Review** uses the [official native skill](https://github.com/alibaba/open-code-review/blob/v1.14.6/skills/open-code-review/SKILL.md). Run `mise x -- ocr config provider` to choose your API account or [local model endpoint](https://github.com/alibaba/open-code-review/blob/main/pages/src/content/docs/en/configuration.md#using-a-local-model-ollama), then `mise x -- ocr review`. Mise sets `telemetry.enabled` to `false` in OCR's local config. OCR sends review context to the selected model and saves sessions under `~/.opencodereview/` by default.
+
 ## agent hooks and Atuin MCP
 
 ```sh

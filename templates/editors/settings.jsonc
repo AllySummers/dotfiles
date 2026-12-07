@@ -1,4 +1,5 @@
 {
+  "$schema": "vscode://schemas/settings/user",
   "[yaml]": {
     "diffEditor.ignoreTrimWhitespace": false,
     "editor.autoIndent": "keep",
@@ -86,6 +87,8 @@
   "git.confirmSync": false,
   "git.enableSmartCommit": true,
   "git.openRepositoryInParentFolders": "never",
+  "git.terminalGitEditor": true,
+  "git.useEditorAsCommitInput": true,
   "github.authenticationProvider": "github",
   "github.copilot.advanced": {
     "enableRemoteAgents": true,
@@ -244,5 +247,8 @@
   "workbench.startupEditor": "none",
   "workbench.tree.indent": 16,
   "workbench.tree.renderIndentGuides": "always",
-  "yaml.maxItemsComputed": 500000
+  "yaml.maxItemsComputed": 500000,
+  "git.detectWorktrees": true,
+  "git.enableCommitSigning": true
+
 }

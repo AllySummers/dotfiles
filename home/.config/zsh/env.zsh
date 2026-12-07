@@ -104,8 +104,6 @@ manpath=(
 
 unset homebrew_prefix
 
-source "$ZSH_CONFIG_DIR/editors.zsh"
-
 if [[ -z "${BROWSER:-}" ]]; then
   if command -v open >/dev/null 2>&1; then
     export BROWSER="open"

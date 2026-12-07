@@ -1,4 +1,5 @@
 {
+  "$schema": "vscode://schemas/settings/user",
   "chat.agentFilesLocations": {
     "~/.copilot/agents": true
   },
@@ -34,5 +35,15 @@
   "workbench.colorTheme": "Cursor (Dotfiles)",
   "workbench.editor.useModal": "off",
   "chat.editor.workingSet.enabled": false,
-  "chat.editing.autoAcceptDelay": 1
+  "chat.editing.autoAcceptDelay": 1,
+    "workbench.editorAssociations": {
+    "*.md": "vscode.markdown.editor",
+    "*.copilotmd": "vscode.markdown.preview.editor"
+  },
+  "chat.agentHost.codexAgent.enabled": true,
+  "chat.agentSessions.showExternal": "last30Days",
+  "github.copilot.chat.agent.autoFix": true,
+  "github.copilot.nextEditSuggestions.eagerness": "high",
+  "github.copilot.nextEditSuggestions.extendedRange": true,
+  "git.branchPrefix": "ally/"
 }

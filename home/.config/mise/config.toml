@@ -21,6 +21,9 @@ auto = true
 [env]
 BLACKSMITH_DISABLE_AUTO_UPDATE = "1"
 ENTIRE_TELEMETRY_OPTOUT = true
+GRAPHIFY_BACKEND = "none"
+OCR_ENABLE_TELEMETRY = "0"
+OCR_NO_UPDATE = "1"
 
 [dotfiles]
 "~/.miserc.toml" = { mode = "symlink" }
@@ -61,6 +64,7 @@ ENTIRE_TELEMETRY_OPTOUT = true
 "~/.config/gh/config.yml/shared" = { merge = true }
 "~/.codex/config.toml/shared" = { merge = true, template = "tera" }
 "~/.claude/settings.json/shared" = { merge = true, template = "tera" }
+"~/.opencodereview/config.json/telemetry" = { merge = true }
 
 # Whole files (symlinked from ~/.dotfiles/home).
 "~/.config/kitty/kitty.conf" = { mode = "symlink" }
@@ -113,7 +117,7 @@ difftastic = "latest"
 
 # dev tools
 gh = "latest"
-"github:microsoft/apm" = "0.39.1"
+"github:microsoft/apm" = "0.39.4"
 pitchfork = "latest"
 graphite = "latest"
 jd = "latest"
@@ -124,10 +128,11 @@ lazygit = "latest"
 "github:git-town/git-town" = "latest"
 tombi = "latest"
 # 1password = "latest"
-entire = "0.13.5"
-qsv = "29.0.0"
+entire = "0.13.6"
+qsv = "30.0.0"
 jactionlint = "latest"
 "github:github/copilot-cli" = "latest"
+worktrunk = "latest"
 
 # [tools."pipx:git+https://github.com/openai/privacy-filter.git"]
 # version = "f7f00ca7fb869683eb732c010299d901457f19c3"
@@ -138,8 +143,21 @@ version = "0.13.1"
 lazy = true
 lazy_bins = ["ctx7"]
 
+[tools."pypi:graphifyy"]
+version = "0.9.124"
+python = "3.14"
+lazy = true
+lazy_bins = ["graphify"]
+
+[tools."github:alibaba/open-code-review"]
+version = "1.14.9"
+matching = "opencodereview-"
+bin = "ocr"
+lazy = true
+lazy_bins = ["ocr"]
+
 [tools."http:blacksmith"]
-version = "0.7.42"
+version = "0.7.84"
 url = 'https://clireleases.blacksmith.sh/cli/v{{ version }}/{{ os(macos="darwin") }}/{{ arch(x64="amd64") }}/blacksmith'
 checksum_url = 'https://clireleases.blacksmith.sh/cli/v{{ version }}/{{ os(macos="darwin") }}/{{ arch(x64="amd64") }}/blacksmith.sha256'
 checksum_expr = '"sha256:" + split(trim(body), " ")[0]'
@@ -233,7 +251,7 @@ usage = '''
 flag "-f --force" help="Force APM install and replace Copilot and Codex global AGENTS.md files"
 '''
 run = [
-  'mise dotfiles apply --force --yes "{{ env.HOME }}/.apm"',
+  'mise dotfiles apply --force --yes "{{ env.HOME }}/.apm" "{{ env.HOME }}/.opencodereview/config.json"',
   "apm install --global{% if usage.force %} --force{% endif %}",
   # they don't support instructions files so they just get deleted i guess
   '{% if usage.force %}rm -fv "{{ env.HOME }}/.copilot/AGENTS.md" "{{ env.HOME }}/.codex/AGENTS.md"{% endif %}',

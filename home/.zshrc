@@ -7,7 +7,6 @@ colors
 
 source "$ZSH_CONFIG_DIR/options.zsh"
 source "$ZSH_CONFIG_DIR/bash-ctrl-d.zsh"
-source "$ZSH_CONFIG_DIR/editors.zsh"
 
 if [[ -z "${SHELDON_PROFILE:-}" ]]; then
   case "$OSTYPE" in
@@ -60,4 +59,7 @@ PROMPT='%F{green}%~%F{blue}${vcs_info_msg_0_}%f '
 
 export GPG_TTY="$(tty)"
 
+if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
+
 [[ -r "$ZSH_CONFIG_DIR/local-post.zsh" ]] && source "$ZSH_CONFIG_DIR/local-post.zsh"
+

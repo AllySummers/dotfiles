@@ -1,0 +1,14 @@
+{
+  "terminal.integrated.env.linux": {
+    "EDITOR": "code --wait",
+    "VISUAL": "code --wait"
+  },
+  "terminal.integrated.env.osx": {
+    "EDITOR": "code --wait",
+    "VISUAL": "code --wait"
+  },
+  "terminal.integrated.env.windows": {
+    "EDITOR": "code --wait",
+    "VISUAL": "code --wait"
+  }
+}
