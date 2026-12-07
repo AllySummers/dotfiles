@@ -1,0 +1,12 @@
+#:schema https://worktrunk.dev/schema/user-config.json
+
+[list]
+columns = [
+  "branch",
+  "working-diff",
+  "ahead-behind",
+  "url",
+  "age",
+  "ci",
+  "path",
+]

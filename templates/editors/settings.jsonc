@@ -249,6 +249,7 @@
   "workbench.tree.renderIndentGuides": "always",
   "yaml.maxItemsComputed": 500000,
   "git.detectWorktrees": true,
-  "git.enableCommitSigning": true
-
+  "git.enableCommitSigning": true,
+  "scm.repositories.selectionMode": "multiple",
+  "scm.countBadge": "focused"
 }

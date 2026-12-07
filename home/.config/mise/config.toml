@@ -35,6 +35,7 @@ OCR_NO_UPDATE = "1"
 "~/.config/zsh" = { mode = "symlink-each", manifest = "git" }
 "~/.config/sheldon/plugins.toml" = { mode = "symlink" }
 "~/.config/atuin/config.toml" = { mode = "symlink" }
+"~/.config/worktrunk/config.toml" = { mode = "symlink" }
 "~/.config/mise/config.toml" = { mode = "symlink" }
 "~/.config/mise/config.macos.toml" = { mode = "symlink" }
 "~/.config/mise/config.linux.toml" = { mode = "symlink" }
