@@ -159,7 +159,7 @@ lazy = true
 lazy_bins = ["ocr"]
 
 [tools."http:blacksmith"]
-version = "0.7.96"
+version = "0.7.100"
 os = ["linux", "macos"]
 url = 'https://clireleases.blacksmith.sh/cli/v{{ version }}/{{ os(macos="darwin") }}/{{ arch(x64="amd64") }}/blacksmith'
 checksum_url = 'https://clireleases.blacksmith.sh/cli/v{{ version }}/{{ os(macos="darwin") }}/{{ arch(x64="amd64") }}/blacksmith.sha256'
