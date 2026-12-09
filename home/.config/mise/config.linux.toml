@@ -1,5 +1,8 @@
 # ── Bootstrap: system packages (Linux) ───────────────────────────────────────
 # brew/brew-cask packages live in config.macos.toml (loaded on macOS only).
+[hooks]
+postinstall = ["mise run sync-completions --quiet"]
+
 [bootstrap.packages]
 "apt:git" = "latest"
 "apt:curl" = "latest"

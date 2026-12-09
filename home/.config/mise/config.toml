@@ -83,16 +83,17 @@ atuin = "latest"
 sheldon = "latest"
 usage = "latest"
 # required for some completions
-"pipx:argcomplete" = "latest"
+"pypi:argcomplete" = { version = "latest", os = ["linux", "macos"] }
 
 # languages & runtimes
 node = "26"
-"aqua:npm/cli" = "12.2.3"
+npm = "12.2.3"
 pnpm = "latest"
 deno = "latest"
 # bun = "latest"
 python = "3.15.2"
-pipx = "latest"
+uv = "latest"
+pipx = { version = "latest", os = ["linux", "macos"] }
 # rust = "latest"
 go = "latest"
 
@@ -114,7 +115,7 @@ killport = "2.0.2"
 watchexec = "latest"
 glow = "latest"
 difftastic = "latest"
-"github:asciinema/asciinema" = "latest"
+"github:asciinema/asciinema" = { version = "latest", os = ["linux", "macos"] }
 
 # dev tools
 gh = "latest"
@@ -159,6 +160,7 @@ lazy_bins = ["ocr"]
 
 [tools."http:blacksmith"]
 version = "0.7.96"
+os = ["linux", "macos"]
 url = 'https://clireleases.blacksmith.sh/cli/v{{ version }}/{{ os(macos="darwin") }}/{{ arch(x64="amd64") }}/blacksmith'
 checksum_url = 'https://clireleases.blacksmith.sh/cli/v{{ version }}/{{ os(macos="darwin") }}/{{ arch(x64="amd64") }}/blacksmith.sha256'
 checksum_expr = '"sha256:" + split(trim(body), " ")[0]'
@@ -172,9 +174,6 @@ gtt = "git-town "
 # ── Bootstrap: user ───────────────────────────────────────────────────────────
 [bootstrap.user]
 login_shell = "/bin/zsh"
-
-[hooks]
-postinstall = ["mise run sync-completions --quiet"]
 
 [tasks.sync-completions]
 quiet = true
