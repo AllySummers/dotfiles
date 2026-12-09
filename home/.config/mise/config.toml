@@ -91,7 +91,7 @@ npm = "12.2.3"
 pnpm = "latest"
 deno = "latest"
 # bun = "latest"
-python = "3.15.2"
+python = "3.15.3"
 uv = "latest"
 pipx = { version = "latest", os = ["linux", "macos"] }
 # rust = "latest"
@@ -119,7 +119,7 @@ difftastic = "latest"
 
 # dev tools
 gh = "latest"
-"github:microsoft/apm" = "0.39.4"
+"github:microsoft/apm" = "0.40.0"
 pitchfork = "latest"
 graphite = "latest"
 jd = "latest"
@@ -141,7 +141,7 @@ worktrunk = "latest"
 # python = "3.14"
 
 [tools."npm:ctx7"]
-version = "0.13.1"
+version = "0.13.3"
 lazy = true
 lazy_bins = ["ctx7"]
 
@@ -159,7 +159,7 @@ lazy = true
 lazy_bins = ["ocr"]
 
 [tools."http:blacksmith"]
-version = "0.7.100"
+version = "0.7.109"
 os = ["linux", "macos"]
 url = 'https://clireleases.blacksmith.sh/cli/v{{ version }}/{{ os(macos="darwin") }}/{{ arch(x64="amd64") }}/blacksmith'
 checksum_url = 'https://clireleases.blacksmith.sh/cli/v{{ version }}/{{ os(macos="darwin") }}/{{ arch(x64="amd64") }}/blacksmith.sha256'
