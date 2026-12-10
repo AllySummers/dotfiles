@@ -282,6 +282,7 @@ run_windows = "atuin mcp"
 description = "Request AI disclosure footer values from the agent hook"
 quiet = true
 run = "echo '@@AI_DISCLOSURE_REQUEST@@'"
+run_windows = "echo @@AI_DISCLOSURE_REQUEST@@"
 
 [tasks."dotfiles:agent:hooks"]
 description = "Apply disclosure metadata and Atuin agent hooks"

@@ -295,6 +295,7 @@ run = "fileicon set {{ usage.app | quote }} {{ usage.icon | quote }}"
 
 [tasks."dotfiles:icons:refresh"]
 description = "Clear the current user's Dock icon cache and restart the Dock"
+run_windows = [] # mise validates that this task has a Windows equivalent, even though it doesn't actually run on Windows
 run = '''
 set -e
 cache_dir="$(getconf DARWIN_USER_CACHE_DIR)"
