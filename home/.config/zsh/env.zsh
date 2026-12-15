@@ -60,7 +60,7 @@ path=(
 )
 
 fpath=(
-  "$XDG_DATA_HOME/mise-completions/zsh"
+  "$XDG_DATA_HOME/zsh/site-functions"
   "$ZSH_CONFIG_DIR/completions"
   "$homebrew_prefix/share/zsh/site-functions"
   "$homebrew_prefix/share/zsh/functions"

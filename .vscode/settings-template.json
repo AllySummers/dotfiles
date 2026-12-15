@@ -4,8 +4,5 @@
     "source.format.oxc": "always",
     "source.fixAll.oxc": "always"
   },
-  "files.associations": {
-    "home/dot_config/mise/tasks/executable_sync-completions": "typescript"
-  },
   "deno.enable": true
 }

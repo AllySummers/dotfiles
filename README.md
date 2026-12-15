@@ -133,6 +133,32 @@ DOTFILES_SOURCE   If set to an existing directory, links it as the dotfiles
                   uncommitted changes inside a VM or container.
 ```
 
+### zsh completions
+
+With mise 2026.12.9 or later, run this once after bootstrap and open a new terminal.
+
+```sh
+mise completion zsh --install
+```
+
+This installs completion for the `mise` command. [mise activation](https://mise.jdx.dev/dev-tools/packslip-resources.html#declared-completions)
+loads tool completions on demand, including when you type `wt` directly. Use
+the global `[completions]` table for commands missing from Packslip and the
+mise registry.
+
+If you want completion for a mise task that forwards arguments with
+`delegate="wt"`, run `mise completion zsh --tool wt --install` once. This
+makes a version-aware loader available on the exported `FPATH` to the
+separate zsh process Usage starts for delegation.
+
+The install hooks for Hyperfine, Killport and QSV put their zsh completions in
+`$XDG_DATA_HOME/zsh/site-functions` on macOS and Linux. To populate them for
+tools you already have, run `mise install hyperfine killport qsv` from your home
+directory and open a new terminal. Hyperfine and Killport ship their scripts
+with the binaries. For QSV, the hook supplies the installed version to a mise
+task that fetches the script from the matching upstream tag.
+
+
 ## how it works
 
 `mise bootstrap` does everything in order:

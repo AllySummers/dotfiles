@@ -1,6 +1,4 @@
 # Loaded by mise on macOS only (requires auto_env = true in ~/.miserc.toml).
-[hooks]
-postinstall = ["mise run sync-completions --quiet"]
 
 [tools]
 # The upstream-verified CLI falls below npm's download-count threshold.

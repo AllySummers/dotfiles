@@ -82,8 +82,6 @@ hyperfine.backend = 'github:sharkdp/hyperfine'
 atuin = "latest"
 sheldon = "latest"
 usage = "latest"
-# required for some completions
-"pypi:argcomplete" = { version = "latest", os = ["linux", "macos"] }
 
 # languages & runtimes
 node = "26"
@@ -110,8 +108,6 @@ jq = "latest"
 yq = "latest"
 fx = "latest"
 ast-grep = "0.51.4"
-hyperfine = "latest"
-killport = "2.0.2"
 watchexec = "latest"
 glow = "latest"
 difftastic = "latest"
@@ -131,7 +127,6 @@ lazygit = "latest"
 tombi = "latest"
 # 1password = "latest"
 entire = "0.14.0"
-qsv = "30.0.0"
 jactionlint = "latest"
 "github:github/copilot-cli" = "latest"
 worktrunk = "latest"
@@ -139,6 +134,19 @@ worktrunk = "latest"
 # [tools."pipx:git+https://github.com/openai/privacy-filter.git"]
 # version = "f7f00ca7fb869683eb732c010299d901457f19c3"
 # python = "3.14"
+
+[tools.hyperfine]
+version = "latest"
+postinstall.run = "mise run --skip-tools --no-deps dotfiles:completions:bundled"
+postinstall.when = "always"
+
+[tools.killport]
+version = "2.0.2"
+postinstall = { run = "mise run --skip-tools --no-deps dotfiles:completions:bundled", when = "always" }
+
+[tools.qsv]
+version = "30.0.0"
+postinstall = { run = "mise run --skip-tools --no-deps dotfiles:completions:qsv", when = "always" }
 
 [tools."npm:ctx7"]
 version = "0.13.3"
@@ -167,6 +175,29 @@ lazy_bins = ["ctx7"]
 # version_list_url = "https://clireleases.blacksmith.sh/cli/version.json"
 # version_json_path = ".version"
 
+[completions]
+betterleaks = "betterleaks completion {shell}"
+blacksmith = "blacksmith completion {shell}"
+bun = { run = "bun completions", shells = ["zsh"] }
+caddy = "caddy completion {shell}"
+codex = "codex completion {shell}"
+copilot = { run = "copilot completion {shell}", shells = ["bash", "zsh", "fish"] }
+entire = "entire completion {shell}"
+git-town = "git-town completions {shell}"
+gt = { run = "gt completion", shells = ["zsh"] }
+jactionlint = "jactionlint --completion {shell}"
+mermerd = "mermerd completion {shell}"
+neon = { run = "neon completion", shells = ["zsh"] }
+neonctl = { run = "neonctl completion", shells = ["zsh"] }
+node = { run = "node --completion-bash", shells = ["bash"] }
+ocr = "ocr completion {shell}"
+op = "op completion {shell}"
+pkl = { run = "pkl shell-completion {shell}", shells = ["bash", "fish"] }
+rustup = "rustup completions {shell}"
+sentry = { run = "sentry cli completion {shell}", shells = ["fish"] }
+sheldon = "sheldon completions --shell {shell}"
+tombi = "tombi completion {shell}"
+
 [shell_alias]
 mi = "mise install "
 gtt = "git-town "
@@ -174,12 +205,6 @@ gtt = "git-town "
 # ── Bootstrap: user ───────────────────────────────────────────────────────────
 [bootstrap.user]
 login_shell = "/bin/zsh"
-
-[tasks.sync-completions]
-quiet = true
-# file = "repos/mise-sync-completions/src/sync-completions"
-file = "git::https://github.com/AllySummers/mise-sync-completions.git//src/sync-completions"
-tools.deno = "latest"
 
 # Converts the current Graphite stack into a native `gh stack` by adopting
 # the existing branches (no new commits). Run it directly (it calls
@@ -234,8 +259,6 @@ gh stack init --base "$trunk" "${bottom_to_top[@]}"
 # ── Bootstrap task ────────────────────────────────────────────────────────────
 # Orchestrates post-bootstrap steps tagged bootstrap. Each sub-task is also runnable
 # independently (e.g. 'mise run bootstrap:atuin-hooks').
-# sync-completions is NOT called here — the existing postinstall hook already
-# runs it automatically when 'mise bootstrap' installs tools.
 [tasks.bootstrap]
 description = "Post-bootstrap machine setup"
 depends = [{ tag = "bootstrap" }]
@@ -244,6 +267,40 @@ depends = [{ tag = "bootstrap" }]
 tags = ["bootstrap"]
 description = "Install Atuin hooks for Claude Code, Codex, Copilot, and Cursor"
 run = [{ task = "agent:atuin-setup:hooks" }]
+
+[tasks."dotfiles:completions:bundled"]
+description = "Install a bundled zsh completion from the tool's archive"
+hide = true
+run_windows = []
+run = '''
+site="${XDG_DATA_HOME:-$HOME/.local/share}/zsh/site-functions"
+mkdir -p "$site" &&
+  find "${MISE_TOOL_INSTALL_PATH:?}/." -type f -name "_${MISE_TOOL_NAME:?}" -exec install -C -m 0644 {} "$site" \;
+'''
+
+[tasks."dotfiles:completions:qsv"]
+description = "Install zsh completion for the QSV version provided by the install hook"
+hide = true
+run_windows = []
+run = '''
+set -eu
+version=${MISE_TOOL_VERSION:?}
+site="${XDG_DATA_HOME:-$HOME/.local/share}/zsh/site-functions"
+mkdir -p "$site"
+temporary=$(mktemp "$site/._qsv.XXXXXXXX")
+trap 'rm -f -- "$temporary"' EXIT
+
+url="https://raw.githubusercontent.com/dathere/qsv/$version/contrib/completions/examples/qsv.zsh"
+if ! curl --fail --silent --show-error --location --proto-redir '=https' --max-time 30 --output "$temporary" "$url" ||
+   ! test -s "$temporary" || ! zsh -fn "$temporary"; then
+  printf 'qsv %s completion could not be downloaded or parsed\n' "$version" >&2
+  exit 0
+fi
+if ! cmp -s "$temporary" "$site/_qsv"; then
+  chmod 0644 "$temporary"
+  mv -f -- "$temporary" "$site/_qsv"
+fi
+'''
 
 [tasks."dotfiles:apm:setup"]
 description = "Copy APM config and install and compile global agent instructions"
@@ -300,12 +357,7 @@ flag "-f --force" help="Pass --force to dotfiles:apm:setup"
 # Run Context7 after APM compile so its rules are added to the generated files.
 # VS Code's Copilot harness reads ~/.copilot like Copilot CLI, so --copilot covers
 # both; --vscode targets only the deprecated Local harness's profile files.
-run = [
-  "mise run dotfiles:apm:setup{% if usage.force %} --force{% endif %}",
-  { task = "dotfiles:agent:hooks" },
-  { task = "agent:atuin-setup:mcp" },
-  "ctx7 setup --claude --cursor --copilot --codex --mcp --yes"
-]
+run = ["mise run dotfiles:apm:setup{% if usage.force %} --force{% endif %}", { task = "dotfiles:agent:hooks" }, { task = "agent:atuin-setup:mcp" }, "ctx7 setup --claude --cursor --copilot --codex --mcp --yes"]
 
 [tasks."git:remotes"]
 description = "Convert GitHub remotes to SSH or HTTPS"
