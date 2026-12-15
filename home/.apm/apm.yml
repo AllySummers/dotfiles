@@ -21,9 +21,9 @@ dependencies:
     - path: ~/.apm/skills/simplify-code
     - path: ~/.apm/skills/simplify-tests
     - path: ~/.apm/skills/code-review
-    - path: ~/.apm/skills/cross-model-review
-    - path: ~/.apm/skills/graphify
-    - alibaba/open-code-review/skills/open-code-review#v1.14.6
+    # - path: ~/.apm/skills/cross-model-review
+    # - path: ~/.apm/skills/graphify
+    # - alibaba/open-code-review/skills/open-code-review#v1.14.6
     - path: ~/.apm/packages/cursor-reviewers
       targets: [cursor]
     - path: ~/.apm/packages/copilot-reviewers

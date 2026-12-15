@@ -109,7 +109,7 @@ aube = "latest"
 jq = "latest"
 yq = "latest"
 fx = "latest"
-ast-grep = "0.51.3"
+ast-grep = "0.51.4"
 hyperfine = "latest"
 killport = "2.0.2"
 watchexec = "latest"
@@ -119,7 +119,7 @@ difftastic = "latest"
 
 # dev tools
 gh = "latest"
-"github:microsoft/apm" = "0.40.0"
+"github:microsoft/apm" = "0.40.2"
 pitchfork = "latest"
 graphite = "latest"
 jd = "latest"
@@ -130,7 +130,7 @@ lazygit = "latest"
 "github:git-town/git-town" = "latest"
 tombi = "latest"
 # 1password = "latest"
-entire = "0.13.6"
+entire = "0.14.0"
 qsv = "30.0.0"
 jactionlint = "latest"
 "github:github/copilot-cli" = "latest"
@@ -145,27 +145,27 @@ version = "0.13.3"
 lazy = true
 lazy_bins = ["ctx7"]
 
-[tools."pypi:graphifyy"]
-version = "0.9.124"
-python = "3.14"
-lazy = true
-lazy_bins = ["graphify"]
+# [tools."pypi:graphifyy"]
+# version = "0.9.124"
+# python = "3.14"
+# lazy = true
+# lazy_bins = ["graphify"]
 
-[tools."github:alibaba/open-code-review"]
-version = "1.14.9"
-matching = "opencodereview-"
-bin = "ocr"
-lazy = true
-lazy_bins = ["ocr"]
+# [tools."github:alibaba/open-code-review"]
+# version = "1.14.9"
+# matching = "opencodereview-"
+# bin = "ocr"
+# lazy = true
+# lazy_bins = ["ocr"]
 
-[tools."http:blacksmith"]
-version = "0.7.109"
-os = ["linux", "macos"]
-url = 'https://clireleases.blacksmith.sh/cli/v{{ version }}/{{ os(macos="darwin") }}/{{ arch(x64="amd64") }}/blacksmith'
-checksum_url = 'https://clireleases.blacksmith.sh/cli/v{{ version }}/{{ os(macos="darwin") }}/{{ arch(x64="amd64") }}/blacksmith.sha256'
-checksum_expr = '"sha256:" + split(trim(body), " ")[0]'
-version_list_url = "https://clireleases.blacksmith.sh/cli/version.json"
-version_json_path = ".version"
+# [tools."http:blacksmith"]
+# version = "0.7.109"
+# os = ["linux", "macos"]
+# url = 'https://clireleases.blacksmith.sh/cli/v{{ version }}/{{ os(macos="darwin") }}/{{ arch(x64="amd64") }}/blacksmith'
+# checksum_url = 'https://clireleases.blacksmith.sh/cli/v{{ version }}/{{ os(macos="darwin") }}/{{ arch(x64="amd64") }}/blacksmith.sha256'
+# checksum_expr = '"sha256:" + split(trim(body), " ")[0]'
+# version_list_url = "https://clireleases.blacksmith.sh/cli/version.json"
+# version_json_path = ".version"
 
 [shell_alias]
 mi = "mise install "
