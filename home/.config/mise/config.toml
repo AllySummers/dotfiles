@@ -138,15 +138,15 @@ worktrunk = "latest"
 [tools.hyperfine]
 version = "latest"
 postinstall.run = "mise run --skip-tools --no-deps dotfiles:completions:bundled"
-postinstall.when = "always"
+postinstall.when = "install"
 
 [tools.killport]
 version = "2.0.2"
-postinstall = { run = "mise run --skip-tools --no-deps dotfiles:completions:bundled", when = "always" }
+postinstall = { run = "mise run --skip-tools --no-deps dotfiles:completions:bundled", when = "install" }
 
 [tools.qsv]
 version = "30.0.0"
-postinstall = { run = "mise run --skip-tools --no-deps dotfiles:completions:qsv", when = "always" }
+postinstall = { run = "mise run --skip-tools --no-deps dotfiles:completions:qsv", when = "install" }
 
 [tools."npm:ctx7"]
 version = "0.13.3"
