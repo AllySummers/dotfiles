@@ -2,8 +2,6 @@
 
 # Editor settings: merge shared settings and app overrides.
 [dotfiles]
-"~/AppData/Roaming/Cursor/User/settings.json/shared" = { source = "~/.dotfiles/templates/editors/settings.jsonc", merge = true, format = "jsonc", template = "tera" }
-"~/AppData/Roaming/Cursor/User/settings.json/editor" = { source = "~/.dotfiles/templates/editors/cursor.json", merge = true, format = "jsonc" }
 "~/AppData/Roaming/Code/User/settings.json/shared" = { source = "~/.dotfiles/templates/editors/settings.jsonc", merge = true, format = "jsonc", template = "tera" }
 "~/AppData/Roaming/Code/User/settings.json/editor" = { source = "~/.dotfiles/templates/editors/vscode.json", merge = true, format = "jsonc" }
 "~/AppData/Roaming/Code/User/settings.json/terminal-env" = { source = "~/.dotfiles/templates/editors/vscode-env.json", merge = true, format = "jsonc" }

@@ -7,5 +7,4 @@ import "package://github.com/jdx/hk/releases/download/v2.4.0/hk@2.4.0#/Builtins.
 //   - pre-commit: applies fixes, stages them, and stashes unstaged work
 steps {
     ["check-merge-conflict"] = Builtins.check_merge_conflict
-    ["deno"] = Builtins.deno
 }

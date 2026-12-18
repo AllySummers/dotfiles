@@ -25,32 +25,17 @@ and ask the user.
 
 Example: a chat reply reviewing a test file does not get a footer.
 
-For in-scope posts, messages, or shared documents you create or substantially
-edit on the user's behalf, append this footer:
+For in-scope text you create or substantially edit, use a short italic footer
+where formatting is supported. Use plain text elsewhere.
 
-AI-assisted — Tool: <tool>; model: <provider>/<model>; tool-version: <version-or-unavailable>.
+- If the tool is known, name it, e.g. “AI-assisted using Codex.”
+- Otherwise, use “Written with AI assistance.”
 
-Italicise the footer wherever the target supports formatting (e.g. Markdown in
-GitHub and Linear, `_..._` in Slack mrkdwn, italics in HTML emails or rich-text
-documents), for example `_AI-assisted — Tool: ...; model: ...; tool-version: ..._`.
-Use plain text where italics aren't supported, such as plain-text messages or
-fields.
-
-Use only identifiers explicitly available to you; never guess. Prefer metadata
-provided by the disclosure hook for this session, preserving the reported model
-ID verbatim. An unavailable hook field does not override explicit runtime metadata
-provided elsewhere for the same current session and agent, such as Claude Code’s
-model identity reminder. The tool-version field identifies the running client or CLI runtime,
-not a model snapshot. A session-creation version is historical evidence only.
-Auto/default selections do not identify the underlying model; use unavailable
-unless the runtime explicitly reports it. Metadata is an observation at its
-named lifecycle event: refresh it after a model switch before reusing it.
-Use “unavailable” for unknown values.
-
-To get the footer values, run `mise -C ~ run agent:disclosure-info` as its own
-shell command, without pipes or redirects, right before writing the footer. The
-disclosure hook adds the metadata to that command's result. Run it again for
-each post, since the model can change between calls.
+Follow the destination's disclosure policy when it specifies a different format.
+For example, jdx/mise requests the tool, model and version for discussions,
+issues and replies. Use the [contributing guide](https://mise.jdx.dev/contributing.html)
+and only identifiers the runtime provides. Never guess missing values or
+infer a model from an automatic selection. Mark unknown values as unavailable.
 
 Disclosure is optional when you know you are using a separate account clearly
 identified as an AI or bot account. If unsure whether the account is a bot,

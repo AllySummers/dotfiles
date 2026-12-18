@@ -44,12 +44,8 @@ OCR_NO_UPDATE = "1"
 "~/.apm" = { mode = "copy" }
 # Agent state directories stay app-owned; deploy only our scripts and hook keys.
 "~/.config/mise/tasks/agent" = { mode = "symlink-each" }
-"~/.cursor/hooks.json" = { mode = "template" }
-# Copilot composes separate files, so its disclosure hook needs no array merge.
-"~/.copilot/hooks/ai-disclosure.json" = { mode = "template" }
 # Only the Atuin server entry is owned; preserve each client's other servers.
 "~/.claude.json/atuin" = { source = "~/.dotfiles/templates/agents/atuin-mcp.json", merge = true, template = "tera" }
-"~/.cursor/mcp.json/atuin" = { source = "~/.dotfiles/templates/agents/atuin-mcp.json", merge = true, template = "tera" }
 "~/.copilot/mcp-config.json/atuin" = { source = "~/.dotfiles/templates/agents/atuin-copilot-mcp.json", merge = true, template = "tera" }
 
 # Local theme extension, shared by VS Code stable and Insiders.
@@ -64,7 +60,7 @@ OCR_NO_UPDATE = "1"
 "~/.config/graphite/user_config/shared" = { merge = true, format = "json" }
 "~/.config/gh/config.yml/shared" = { merge = true }
 "~/.codex/config.toml/shared" = { merge = true, template = "tera" }
-"~/.claude/settings.json/shared" = { merge = true, template = "tera" }
+"~/.claude/settings.json/shared" = { merge = true }
 "~/.opencodereview/config.json/telemetry" = { merge = true }
 
 # Whole files (symlinked from ~/.dotfiles/home).
@@ -215,7 +211,7 @@ depends = [{ tag = "bootstrap" }]
 
 [tasks."bootstrap:atuin-hooks"]
 tags = ["bootstrap"]
-description = "Install Atuin hooks for Claude Code, Codex, Copilot, and Cursor"
+description = "Install Atuin hooks for Claude Code, Codex, and Copilot"
 run = [{ task = "agent:atuin-setup:hooks" }]
 
 [tasks."dotfiles:completions:bundled"]
@@ -274,7 +270,7 @@ run = [
 
 [tasks."agent:atuin-setup:mcp"]
 description = "Apply Atuin MCP registrations for agent clients"
-run = '''mise dotfiles apply "{{ env.HOME }}/.codex/config.toml" "{{ env.HOME }}/.claude.json" "{{ env.HOME }}/.cursor/mcp.json" "{{ env.HOME }}/.copilot/mcp-config.json"{% if os() == "macos" %} "{{ env.HOME }}/Library/Application Support/Claude/claude_desktop_config.json"{% elif os() == "windows" %} "{{ env.HOME }}/AppData/Roaming/Claude/claude_desktop_config.json"{% endif %}'''
+run = '''mise dotfiles apply "{{ env.HOME }}/.codex/config.toml" "{{ env.HOME }}/.claude.json" "{{ env.HOME }}/.copilot/mcp-config.json"{% if os() == "macos" %} "{{ env.HOME }}/Library/Application Support/Claude/claude_desktop_config.json"{% elif os() == "windows" %} "{{ env.HOME }}/AppData/Roaming/Claude/claude_desktop_config.json"{% endif %}'''
 
 [tasks."agent:atuin-mcp"]
 description = "Serve Atuin history tools over MCP stdio"
@@ -283,16 +279,8 @@ quiet = true
 run = "exec atuin mcp"
 run_windows = "atuin mcp"
 
-# Agents run this before writing an AI disclosure footer. Its output carries the
-# marker that makes the agent:disclosure post-tool hook reply with model metadata.
-[tasks."agent:disclosure-info"]
-description = "Request AI disclosure footer values from the agent hook"
-quiet = true
-run = "echo '@@AI_DISCLOSURE_REQUEST@@'"
-run_windows = "echo @@AI_DISCLOSURE_REQUEST@@"
-
 [tasks."dotfiles:agent:hooks"]
-description = "Apply disclosure metadata and Atuin agent hooks"
+description = "Apply Atuin agent hooks and macOS notifications"
 run = [
   'mise dotfiles apply "{{ env.HOME }}/.config/mise/tasks/agent"',
   { task = "agent:atuin-setup:hooks" },
@@ -307,6 +295,6 @@ flag "-f --force" help="Pass --force to dotfiles:apm:setup"
 # Run Context7 after APM compile so its rules are added to the generated files.
 # VS Code's Copilot harness reads ~/.copilot like Copilot CLI, so --copilot covers
 # both; --vscode targets only the deprecated Local harness's profile files.
-run = ["mise run dotfiles:apm:setup{% if usage.force %} --force{% endif %}", { task = "dotfiles:agent:hooks" }, { task = "agent:atuin-setup:mcp" }, "ctx7 setup --claude --cursor --copilot --codex --mcp --yes"]
+run = ["mise run dotfiles:apm:setup{% if usage.force %} --force{% endif %}", { task = "dotfiles:agent:hooks" }, { task = "agent:atuin-setup:mcp" }, "ctx7 setup --claude --copilot --codex --mcp --yes"]
 
 # See tasks/agent/ for the file tasks used by the agent setup above.

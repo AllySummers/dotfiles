@@ -12,15 +12,8 @@ eval "$(atuin init zsh --disable-up-arrow)"
 
 : "${ATUIN_HISTORY_SEARCH_FILTER_MODE:=global}"
 
-# Atuin's own "$all-user" author filter (and the [search] authors config
-# default) only excludes its hardcoded known-agent list (claude-code, codex,
-# copilot, pi) -- neither actually excludes "cursor" here. Cursor's agent
-# commands are tagged author=cursor by the agent:cursor-atuin mise task (see
-# that script for why), so every interactive surface below filters by this
-# literal username explicitly instead of trusting "$all-user"/config
-# defaults. Confirmed by testing: an unfiltered `atuin search` and the
-# up-arrow's own query both surfaced author=cursor entries despite
-# `[search] authors = ["Ally"]` being set in atuin/config.toml.
+# Filter by username so older agent entries (including historical Cursor
+# commands) stay out of interactive search and suggestions.
 : "${ATUIN_HISTORY_SEARCH_AUTHOR:=$USER}"
 
 # --- Ctrl+R interactive search ------------------------------------------------
@@ -36,7 +29,7 @@ fi
 
 # --- zsh-autosuggestions ghost text -------------------------------------------
 # atuin init's generated suggestion strategy hardcodes --author '$all-user',
-# which has the same "cursor" blind spot described above. Override wholesale.
+# so apply the same explicit username filter here.
 if (( $+functions[_zsh_autosuggest_strategy_atuin] )); then
   _zsh_autosuggest_strategy_atuin() {
     suggestion=$(ATUIN_QUERY="$1" atuin search --cmd-only --author "$ATUIN_HISTORY_SEARCH_AUTHOR" --limit 1 --search-mode prefix 2>/dev/null)

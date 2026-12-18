@@ -24,9 +24,8 @@ Start one read-only subagent per model family, each in a fresh context with the 
 
 Ask each for findings with a location, the affected behavior or maintenance cost, and supporting evidence. Use the configured models at their usual effort for routine changes. For a risky migration, concurrency change, or cross-module redesign, request higher effort from both when the host allows it.
 
-In Cursor, Copilot, and VS Code Local, delegate to the named subagents `review-openai` and `review-anthropic`.
+In Copilot and VS Code Local, delegate to the named subagents `review-openai` and `review-anthropic`.
 
-- **Cursor** uses the model in each agent's definition and can substitute another when account or plan restrictions apply.
 - **Copilot CLI** needs a concrete parent model for a two-family review. With Auto, subagents can inherit the same resolved session model. A required model that is unavailable can also prevent dispatch.
 - **Copilot in VS Code** can omit the required-model policy, strict tool list, and repository-instruction setting when it converts an agent definition. Check the effective reviewer tools and use a read-only session if needed.
 - **VS Code Local** accepts a model on each `runSubagent` call. Pass the qualified model name available in the session for each named reviewer, using GPT for `review-openai` and Claude for `review-anthropic`. Honor a requested model or effort when supported.

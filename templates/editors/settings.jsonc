@@ -14,9 +14,6 @@
     "path": "/usr/bin/zsh"
   },
   "color-highlight.matchWords": true,
-  "cursor.composer.editorConversationDensity": "detailed",
-  "cursor.cpp.enablePartialAccepts": true,
-  "cursor.inlineDiff.enablePerformanceProtection": false,
   "debug.console.fontSize": 13,
   "deno.maxTsServerMemory": 6144,
   "diffEditor.ignoreTrimWhitespace": true,
@@ -155,7 +152,6 @@
   "search.exclude": {
     ".agents/skills": true,
     ".claude/skills": true,
-    ".cursor/skills": true,
     ".git": true
   },
   "security.promptForLocalFileProtocolHandling": false,
@@ -208,7 +204,7 @@
   },
   "terminal.integrated.env.windows": {},
   "terminal.integrated.fontSize": 12,
-  // temporarily off until cursor/vscode fixes their shit
+  // temporarily off until VS Code fixes their shit
   "terminal.integrated.gpuAcceleration": "off",
   "terminal.integrated.initialHint": false,
   "terminal.integrated.macOptionIsMeta": true,

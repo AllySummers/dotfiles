@@ -2,7 +2,6 @@ name: ally-global
 version: 1.0.0
 
 targets:
-  - cursor
   - copilot
   - codex
   - claude
@@ -24,8 +23,6 @@ dependencies:
     # - path: ~/.apm/skills/cross-model-review
     # - path: ~/.apm/skills/graphify
     # - alibaba/open-code-review/skills/open-code-review#v1.14.6
-    - path: ~/.apm/packages/cursor-reviewers
-      targets: [cursor]
     - path: ~/.apm/packages/copilot-reviewers
       targets: [copilot]
     - github/gh-stack/skills/gh-stack
