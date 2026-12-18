@@ -1,12 +1,8 @@
 min_version = "2026.6.6"
 
 [tools]
-deno = "latest"
 hk = "latest"
 usage = "latest"
-
-[deps.aube]
-auto = true
 
 [settings]
 experimental = true
@@ -15,7 +11,7 @@ experimental = true
 includes = ["tasks", "home/.config/mise/tasks"]
 
 [hooks]
-postinstall = ["hk install --mise --quiet", "mise deps install"]
+postinstall = ["hk install --mise --quiet"]
 
 [shell_alias]
 mr = 'mise run '
@@ -25,5 +21,3 @@ mi = 'mise install '
 HK_MISE = "1"
 HK_HIDE_WHEN_DONE = "true"
 MISE_EXPERIMENTAL = "1"
-
-_.path = ["{{config_root}}/node_modules/.bin"]

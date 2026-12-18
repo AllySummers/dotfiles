@@ -1,8 +1,0 @@
-{
-  "lock": false,
-  "fmt": {
-    "include": ["home/.config/mise/tasks/**/*.ts"],
-    "singleQuote": true,
-    "lineWidth": 100
-  }
-}
