@@ -10,7 +10,6 @@
 "pacman:git" = "latest"
 "pacman:curl" = "latest"
 "pacman:zsh" = "latest"
-# "pacman:git-town" = "latest"
 "pacman:base-devel" = "latest"
 "pacman:ca-certificates" = "latest"
 "dnf:git" = "latest"

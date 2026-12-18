@@ -54,9 +54,7 @@ OCR_NO_UPDATE = "1"
 
 # Partial edits: mise only owns the keys in each file below; apps keep the rest.
 # With no `source`, a merge entry reads the target's path under dotfiles.root.
-# Graphite's ~/.config/graphite/user_config has no .json extension, and `merge`
-# infers the format from the target's extension, so it can't be merged yet. Enable once
-# supported (the file excludes authToken/gtiConfigs):
+# Graphite uses an extensionless JSON file. Leave authToken and gtiConfigs to the client.
 "~/.config/graphite/user_config/shared" = { merge = true, format = "json" }
 "~/.config/gh/config.yml/shared" = { merge = true }
 "~/.codex/config.toml/shared" = { merge = true, template = "tera" }
@@ -87,9 +85,7 @@ deno = "latest"
 # bun = "latest"
 python = "3.15.3"
 uv = "latest"
-pipx = { version = "latest", os = ["linux", "macos"] }
 # rust = "latest"
-go = "latest"
 
 # cli utilities
 "github:julienXX/terminal-notifier" = { version = "3.1.0", os = ["macos"] }
@@ -104,32 +100,20 @@ jq = "latest"
 yq = "latest"
 fx = "latest"
 ast-grep = "0.51.4"
-watchexec = "latest"
 glow = "latest"
-difftastic = "latest"
-"github:asciinema/asciinema" = { version = "latest", os = ["linux", "macos"] }
 
 # dev tools
 gh = "latest"
 "github:microsoft/apm" = "0.40.2"
 pitchfork = "latest"
 graphite = "latest"
-jd = "latest"
 codex = "latest"
-"github:KarnerTh/mermerd" = "latest"
-"github:abhinav/git-spice" = "latest"
-lazygit = "latest"
-"github:git-town/git-town" = "latest"
 tombi = "latest"
 # 1password = "latest"
 entire = "0.14.0"
 jactionlint = "latest"
 "github:github/copilot-cli" = "latest"
 worktrunk = "latest"
-
-# [tools."pipx:git+https://github.com/openai/privacy-filter.git"]
-# version = "f7f00ca7fb869683eb732c010299d901457f19c3"
-# python = "3.14"
 
 [tools.hyperfine]
 version = "latest"
@@ -179,10 +163,8 @@ caddy = "caddy completion {shell}"
 codex = "codex completion {shell}"
 copilot = { run = "copilot completion {shell}", shells = ["bash", "zsh", "fish"] }
 entire = "entire completion {shell}"
-git-town = "git-town completions {shell}"
 gt = { run = "gt completion", shells = ["zsh"] }
 jactionlint = "jactionlint --completion {shell}"
-mermerd = "mermerd completion {shell}"
 neon = { run = "neon completion", shells = ["zsh"] }
 neonctl = { run = "neonctl completion", shells = ["zsh"] }
 node = { run = "node --completion-bash", shells = ["bash"] }
@@ -196,7 +178,7 @@ tombi = "tombi completion {shell}"
 
 [shell_alias]
 mi = "mise install "
-gtt = "git-town "
+mr = "mise run "
 
 # ── Bootstrap: user ───────────────────────────────────────────────────────────
 [bootstrap.user]

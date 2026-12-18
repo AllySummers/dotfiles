@@ -13,10 +13,6 @@ includes = ["tasks", "home/.config/mise/tasks"]
 [hooks]
 postinstall = ["hk install --mise --quiet"]
 
-[shell_alias]
-mr = 'mise run '
-mi = 'mise install '
-
 [env]
 HK_MISE = "1"
 HK_HIDE_WHEN_DONE = "true"

@@ -34,7 +34,7 @@ DOTFILES_SOURCE   If set to an existing directory, links it as the dotfiles
 ## what's in here
 
 - **zsh** — shell config, aliases, env vars, and options split across tidy files
-- **mise** — tool versions for Node.js, Python, Go, Deno, and a bunch of CLI utilities
+- **mise** — tool versions for Node.js, Python, Deno, and a bunch of CLI utilities
 - **sheldon** — zsh plugin manager
 - **atuin** — shell history
 - **git** — base gitconfig with machine-local overrides via include
