@@ -67,11 +67,9 @@ uses a short footer for text posted on my behalf. It follows each project's
 requirements when they differ. Graphify and Open Code Review are disabled in
 the tool and skill lists.
 
-**Upgrading an existing install** — Run `mise run dotfiles:agent:hooks` to
-remove the previous disclosure and Cursor recording commands, then
-`mise run dotfiles:apm:setup` to refresh instructions. Setup skips symlinked
-hook files. Existing merged settings, such as Codex's preferred editor and
-VS Code's old disclosure approval, may need clearing in the app.
+To refresh an existing setup, run `mise run dotfiles:agent:hooks` and
+`mise run dotfiles:apm:setup`. The macOS notification setup skips symlinked
+hook files.
 
 ## zsh completions
 
