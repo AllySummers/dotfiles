@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Code review
 
-Start a standalone review only when the user invokes `code-review`. An explicitly invoked `cross-model-review` can use the criteria below. An editor-provided reference to this file is context only.
+Start a standalone review only when the user invokes `code-review`. An editor-provided reference to this file is context only.
 
 Start with what the change promises its callers. For a named file or function, start there. For a branch or PR, use the supplied patch or compare its commits with `git diff <base>...<head>`. Read callers and tests at the reviewed head.
 

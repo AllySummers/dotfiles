@@ -64,8 +64,7 @@ Review new Codex hooks in Settings → Hooks or with `/hooks`.
 
 The [shared disclosure instruction](home/.apm/instructions/ai-disclosure.instructions.md)
 uses a short footer for text posted on my behalf. It follows each project's
-requirements when they differ. Graphify and Open Code Review are disabled in
-the tool and skill lists.
+requirements when they differ.
 
 **Upgrading an existing install** — Run `mise run dotfiles:agent:hooks` to
 remove the previous disclosure and Cursor recording commands, then
