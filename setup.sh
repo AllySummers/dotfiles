@@ -104,7 +104,11 @@ install_prereqs() {
       # Disable it when running inside a container (/.dockerenv exists in Docker).
       pac_flags=()
       [ -f /.dockerenv ] && pac_flags+=(--disable-sandbox)
-      $SUDO pacman -Sy --needed --noconfirm "${pac_flags[@]}" git curl ca-certificates
+      # Use the current sync databases. Refreshing them alone risks a partial upgrade.
+      if ! $SUDO pacman -S --needed --noconfirm "${pac_flags[@]}" git curl ca-certificates; then
+        warn "If your package databases are stale, run 'sudo pacman -Syu' and retry."
+        return 1
+      fi
       ;;
     ubuntu|debian)
       $SUDO apt-get update -y

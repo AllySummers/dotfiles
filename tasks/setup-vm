@@ -156,6 +156,12 @@ run_linux() {
     "$image" sleep infinity >/dev/null
   ok "Container running"
 
+  # Fresh Arch images may ship without sync databases. Refresh them together
+  # with a full upgrade only in this disposable test container.
+  if [ "$OS" = arch ]; then
+    docker exec "$container" pacman -Syu --noconfirm --disable-sandbox
+  fi
+
   # Use a TTY only when we have one (keeps `mise run` non-interactive safe).
   local tty_flag=()
   [ -t 1 ] && tty_flag=(-t)
