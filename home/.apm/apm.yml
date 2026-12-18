@@ -9,7 +9,6 @@ targets:
 dependencies:
   apm:
     - path: ~/.apm/instructions/ai-disclosure.instructions.md
-    - path: ~/.apm/instructions/ocr-review.instructions.md
     - path: ~/.apm/skills/pr-description
     - path: ~/.apm/skills/pr-description-v2
     - path: ~/.apm/skills/capture-ui
@@ -20,9 +19,6 @@ dependencies:
     - path: ~/.apm/skills/simplify-code
     - path: ~/.apm/skills/simplify-tests
     - path: ~/.apm/skills/code-review
-    # - path: ~/.apm/skills/cross-model-review
-    # - path: ~/.apm/skills/graphify
-    # - alibaba/open-code-review/skills/open-code-review#v1.14.6
     - path: ~/.apm/packages/copilot-reviewers
       targets: [copilot]
     - github/gh-stack/skills/gh-stack

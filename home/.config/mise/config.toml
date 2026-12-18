@@ -21,9 +21,6 @@ auto = true
 [env]
 BLACKSMITH_DISABLE_AUTO_UPDATE = "1"
 ENTIRE_TELEMETRY_OPTOUT = true
-GRAPHIFY_BACKEND = "none"
-OCR_ENABLE_TELEMETRY = "0"
-OCR_NO_UPDATE = "1"
 
 [dotfiles]
 "~/.miserc.toml" = { mode = "symlink" }
@@ -59,7 +56,6 @@ OCR_NO_UPDATE = "1"
 "~/.config/gh/config.yml/shared" = { merge = true }
 "~/.codex/config.toml/shared" = { merge = true, template = "tera" }
 "~/.claude/settings.json/shared" = { merge = true }
-"~/.opencodereview/config.json/telemetry" = { merge = true }
 
 # Whole files (symlinked from ~/.dotfiles/home).
 "~/.config/kitty/kitty.conf" = { mode = "symlink" }
@@ -133,19 +129,6 @@ version = "0.13.3"
 lazy = true
 lazy_bins = ["ctx7"]
 
-# [tools."pypi:graphifyy"]
-# version = "0.9.124"
-# python = "3.14"
-# lazy = true
-# lazy_bins = ["graphify"]
-
-# [tools."github:alibaba/open-code-review"]
-# version = "1.14.9"
-# matching = "opencodereview-"
-# bin = "ocr"
-# lazy = true
-# lazy_bins = ["ocr"]
-
 # [tools."http:blacksmith"]
 # version = "0.7.109"
 # os = ["linux", "macos"]
@@ -168,7 +151,6 @@ jactionlint = "jactionlint --completion {shell}"
 neon = { run = "neon completion", shells = ["zsh"] }
 neonctl = { run = "neonctl completion", shells = ["zsh"] }
 node = { run = "node --completion-bash", shells = ["bash"] }
-ocr = "ocr completion {shell}"
 op = "op completion {shell}"
 pkl = { run = "pkl shell-completion {shell}", shells = ["bash", "fish"] }
 rustup = "rustup completions {shell}"
@@ -236,7 +218,7 @@ usage = '''
 flag "-f --force" help="Force APM install and replace Copilot and Codex global AGENTS.md files"
 '''
 run = [
-  'mise dotfiles apply --force --yes "{{ env.HOME }}/.apm" "{{ env.HOME }}/.opencodereview/config.json"',
+  'mise dotfiles apply --force --yes "{{ env.HOME }}/.apm"',
   "apm install --global{% if usage.force %} --force{% endif %}",
   # they don't support instructions files so they just get deleted i guess
   '{% if usage.force %}rm -fv "{{ env.HOME }}/.copilot/AGENTS.md" "{{ env.HOME }}/.codex/AGENTS.md"{% endif %}',
