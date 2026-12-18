@@ -40,7 +40,6 @@ OCR_NO_UPDATE = "1"
 "~/.config/mise/config.macos.toml" = { mode = "symlink" }
 "~/.config/mise/config.linux.toml" = { mode = "symlink" }
 "~/.config/mise/config.windows.toml" = { mode = "symlink" }
-"~/.config/mise/tasks/git/remotes.sh" = { mode = "symlink" }
 # Copy APM sources as regular files while preserving its generated state.
 "~/.apm" = { mode = "copy" }
 # Agent state directories stay app-owned; deploy only our scripts and hook keys.
@@ -310,4 +309,4 @@ flag "-f --force" help="Pass --force to dotfiles:apm:setup"
 # both; --vscode targets only the deprecated Local harness's profile files.
 run = ["mise run dotfiles:apm:setup{% if usage.force %} --force{% endif %}", { task = "dotfiles:agent:hooks" }, { task = "agent:atuin-setup:mcp" }, "ctx7 setup --claude --cursor --copilot --codex --mcp --yes"]
 
-# File tasks such as git:remotes live under ~/.config/mise/tasks/.
+# See tasks/agent/ for the file tasks used by the agent setup above.
