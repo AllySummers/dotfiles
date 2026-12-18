@@ -32,8 +32,6 @@
 # "brew:pkgconf" = "latest"
 
 # # Applications
-# "brew-cask:cursor" = "latest"
-# "brew-cask:cursor-cli" = "latest"
 # "brew-cask:docker-desktop" = "latest"
 # "brew-cask:firefox" = "latest"
 # "brew-cask:git-credential-manager" = "latest"
@@ -324,8 +322,6 @@ depends_post = [{ task = "dotfiles:icons:refresh" }]
 
 # Editor settings: merge shared settings and app overrides.
 [dotfiles]
-"~/Library/Application Support/Cursor/User/settings.json/shared" = { source = "~/.dotfiles/templates/editors/settings.jsonc", merge = true, format = "jsonc", template = "tera" }
-"~/Library/Application Support/Cursor/User/settings.json/editor" = { source = "~/.dotfiles/templates/editors/cursor.json", merge = true, format = "jsonc" }
 "~/Library/Application Support/Code/User/settings.json/shared" = { source = "~/.dotfiles/templates/editors/settings.jsonc", merge = true, format = "jsonc", template = "tera" }
 "~/Library/Application Support/Code/User/settings.json/editor" = { source = "~/.dotfiles/templates/editors/vscode.json", merge = true, format = "jsonc" }
 "~/Library/Application Support/Code/User/settings.json/terminal-env" = { source = "~/.dotfiles/templates/editors/vscode-env.json", merge = true, format = "jsonc" }

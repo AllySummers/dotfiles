@@ -128,9 +128,7 @@ Draft or publish according to the user's request, using the relevant operation s
 
 Fallback for an authorized edit: recheck `baseRefName`, `headRefOid`, and the current body; preserve others' edits, pass multiline text through a structured API argument or `--body-file`, and read back the saved title/body.
 
-Follow the applicable disclosure rules. For a human account, append the italic footer below using known runtime identifiers and `unavailable` for unknown fields:
-
-`_AI-assisted — Tool: <tool>; model: <provider>/<model>; version: <version-or-unavailable>._`
+Follow the shared AI disclosure instructions and the target repository's footer requirements.
 
 In chat, list every unfilled placeholder and anything else the user must edit or supply, including relevant claims or media you could not verify. Flag suspected bugs or acceptance mismatches separately; do not conceal known limitations that matter to review. Placeholders must remain visible in the description and be listed in the handoff. Claim a remote update or upload only after it succeeds.
 

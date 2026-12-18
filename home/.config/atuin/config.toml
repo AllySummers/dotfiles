@@ -19,5 +19,4 @@ enabled = true
 autostart = true
 
 # Interactive search hides commands recorded by supported agent hooks by default.
-# Cursor is not in Atuin's built-in agent list, so its commands may appear.
 # Use `atuin search --author '$all-agent'` to search agent commands.

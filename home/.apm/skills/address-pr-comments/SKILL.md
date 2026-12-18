@@ -98,8 +98,7 @@ For **fixed comments**, reply with a short note explaining what was changed, e.g
 
 For **needs-decision comments**, reply with a clarifying question or ask for guidance.
 
-**Important:** Append the current AI disclosure footer to every GitHub reply, using only known identifiers and `unavailable` for unknown values:
-> _AI-assisted — Tool: <tool>; model: <provider>/<model>; version: <version-or-unavailable>._
+Follow the shared AI disclosure instructions and the target repository's footer requirements for each reply.
 
 ## Notes
 
