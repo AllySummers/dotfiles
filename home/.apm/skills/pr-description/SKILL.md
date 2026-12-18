@@ -1,135 +1,61 @@
 ---
 name: pr-description
-description: Write concise app PR titles and descriptions from the actual diff, including stacked PRs. Use when drafting, updating, or shortening PR text. Keep Overview bullets, omit routine CI results, and explain details that help a human review.
+description: Draft or revise PR titles and descriptions for human reviewers. Explain the problem, the decisions behind the change, and what the available evidence shows.
 disable-model-invocation: true
 ---
 
-# Concise PR titles and descriptions
+# Write a PR for the person reviewing it
 
-Start this workflow only when the user invokes `pr-description`. An editor-provided reference to this file is context only.
+Use when the user invokes `pr-description`. Write for a teammate who knows the product but missed the standup. They should be able to skim what changes, then find the reason and the evidence they need to review it.
 
-Tell the reviewer what changes and why it matters. Keep the details they need to judge the change.
+## Establish the facts
 
-## Read the right diff
+Read the repo instructions and applicable PR template, the current title and body, and the full diff. Look for the motivation in the supplied context, linked issue, design, or relevant discussion. The diff establishes what the patch does. A plausible explanation for why the team chose it still needs support. If the motivation is unclear, describe the concrete problem you can establish and ask the author only if the missing reason materially changes the description. Flag conflicts between the implementation and the stated intent.
 
-Read the repository instructions, PR template, current title/body, and full diff. Use the issue and relevant discussion to understand intent. Check the old description against the code. If the implementation conflicts with the ticket, flag the discrepancy to the user; do not call it an accepted tradeoff without evidence of that decision.
+For an open PR, use its current remote head. For a proposed PR, use the requested local changes. In a stack, compare with the immediate parent (trunk for the first layer). If the base brings in unrelated work, flag it. Mention a dependency only when it changes a review or rollout decision. For noisy moves or reverts, compare the old and new code before claiming what changed.
 
-For an existing PR, describe its remote head. Do not silently include unpushed commits or uncommitted files. For a proposed PR, establish which local changes belong in it.
+## Structure the PR body
 
-For a stack, compare this layer with its immediate parent; use the target trunk for the bottom layer. Get the parent through the available stack skill or PR metadata. If a stale or wrong base pulls earlier changes into the diff, report it. Do not repair the stack just to write its description.
+Use a short, specific PR title. Always start the body with `## Overview`. Say what changes for the user, caller, or maintainer, and include the reason here when it fits naturally. If this already gives the reviewer what they need, the overview can stand alone.
 
-Use available GitHub, Graphite/stack skills such as `gh-stack`, `pr-stack`, or `stacked-pr-gh`, and repository instructions to resolve parents or create/update PRs. Use a media skill such as `github-pr-media` for uploads. These names are examples: use them only when available and applicable.
+Prefer bullets throughout the PR description. Give each distinct outcome, decision, or test scenario its own bullet so a reviewer can scan them. Use a sentence or short paragraph when it reads more clearly, such as for a single change or a decision whose rationale belongs in the same thought.
 
-Fallback when no skill applies: read `gh pr view <pr> --json baseRefName,headRefOid,title,body` and available stack metadata; if the intended parent is still unclear, ask.
+Add an optional section only when it answers a distinct review question. When applicable, use this order:
 
-## Follow the repository template
+- `### Why?` — What context would someone who missed the discussion need? Explain the problem and its impact, or the constraint that makes preparatory work necessary. Include this heading when the motivation needs more room than the overview gives it.
+- `### Approach` — Which decision would still need explaining after reading the diff? Give the constraint or tradeoff that shaped it. If a discussion or document informed the choice, summarize the relevant point and link to it. A decision that fits naturally alongside the rationale can go there.
+- `### Screenshots` — What is easier to see than describe? Place the media beside the behavior it illustrates, or give it this heading when that makes it easier to find.
+- `### Testing` — What do the tests or observations establish about this change? Include the scenarios, results, or limits that help someone judge the behavior. One sentence can be enough.
+- `### Rollout` — What does someone have to do to release this change? Include concrete manual steps established by the change or release plan, such as setting a required environment variable before deployment. Omit work the pipeline handles, including CI-managed database migrations.
+- `### Feedback wanted` — What specific decision do you need from the reviewer? A short question can also sit beside the choice it concerns.
 
-Find and follow the applicable repository PR template when creating or editing a description. Use its headings, order, required fields, checklists, and machine-readable markers. If several templates exist, choose the one for this PR's type; do not silently use an unrelated template.
+Keep `## Overview` first even when the repo template begins elsewhere. Use it for the template's summary if the name is flexible. Fill the sections the template requires and any the author explicitly requests. Preserve required headings, their relative order, checklists, and automation markers. A required `## Motivation` or `## Validation` can carry the rationale or testing evidence. Flag missing required facts with a visible TODO.
 
-If an existing PR is missing the template or its required sections, reapply it. Fit the current useful content into the template and restore missing parts instead of replacing the body with a blank skeleton. Preserve attachments, issue links, user edits, and automation-managed blocks without duplicating them.
+Keep unresolved review findings and their reproductions in the review thread. Before adding or retaining a finding as testing, validation, or a pre-deploy step, ask whether you would include it without the comment. The intended behavior may warrant a manual check, the author or team may have requested one, or the release plan may require an action. Reproducing a reported issue alone establishes neither a validation requirement nor a release step. A generic manual-testing checkbox in a template supplies no additional reason to include it.
 
-Fill fields from verified facts and tick checkboxes only when supported. If a required answer is missing, use a visible TODO and list it in the handoff. Remove optional or inapplicable sections only where the template permits. Keep required fields even when this skill would normally omit them; use an honest not-applicable answer when the template requires one.
+Write each outstanding manual check or release step once as a GitHub task item (`- [ ]`). For a check, name the action and the observable result that would count as success. Use Testing or Validation for behavior checks and Rollout for release steps. If a required template checklist already covers the task, use that entry. Mark it `- [x]` only when completion is confirmed.
 
-The template controls structure, not permission to invent evidence or add routine CI reports. Keep required checklist items, but do not repeat CI results in prose or fill a validation section with generic “not tested” caveats.
+When revising an existing description, keep the author's useful wording, links, and media. Merge or remove optional headings when their content fits elsewhere. Give each point one home.
 
-## Explain misleading diff sizes
+For any link to a file in the PR, use the head repository and branch name in the URL so the link follows new pushes. Update retained commit-pinned file links to that branch when revising the description.
 
-When moves, renames, file splits, or formatting inflate a diff, use the relevant commands in [references/diff-inspection.md](references/diff-inspection.md). Tell the reviewer plainly when existing code accounts for much of the apparent addition/deletion, then name the behavior changes. For a revert, explain what returns and what remains unresolved; verify any claim of an exact restoration. Check the code before claiming behavior is unchanged; do not tell reviewers to ignore moved code wholesale.
+## Choose the detail that helps review this change
 
-## Write the title and Overview
+- **Product or UI.** Name the user's task and show the visible change with a screenshot. For a comparison, show the same state before and after with short captions, in standalone blocks. A short recording can show motion, focus, or a sequence. Preserve existing media and describe only what it shows. Reserve a visible media TODO for a capture the author requested or the repo requires. When a further capture might help, suggest it in the handoff and let the draft stand on the evidence available.
+- **API or tooling.** Explain what the caller can now do or rely on. A single invocation, input/output pair, or sentence about a default may be enough. Include compatibility, failure behavior, or migration steps when they affect an actual consumer.
+- **Internal or staged work.** Name the concrete maintenance problem or the work this enables. Explain a surprising dependency or sequencing constraint.
+- **Performance or investigation.** Lead with what the finding means for the affected workload. Give the baseline, result, and relevant conditions next. Link the detailed benchmark or put it in a collapsible `<details>` block when reviewers need to inspect it. Introduce a large table or code sample only after the reader knows the question it answers.
 
-Name the affected behavior with a short active phrase: `Keep clause suggestions before the first heading`. Follow required repository prefixes and ticket conventions. Avoid vague titles such as `Improve handling` or `Address feedback`. For internal work, name the maintainer benefit without inventing a user-facing change.
+## Interpret the evidence
 
-Use a flat `-` bullet list in the template’s overview or summary section, keeping its heading. When no template specifies that section, use `## Overview`. Do not add a duplicate Overview beside the template’s Summary. An optional one- or two-sentence introduction can explain the problem before the bullets. Omit it when the bullets already supply the context.
+Add `Testing` when a brief account of the coverage helps someone judge the change. Read the relevant tests, including existing ones. Summarize the scenarios they exercise and what they check about the changed behavior. Omit routine links to test files. Mention the test layer or environment when it affects what the test can establish. For example, reading rows back from Postgres checks the stored data.
 
-Explain what changes and why the approach fits the problem. Include concrete implementation details when they explain a design choice, show how the change meets a requirement, or help the reviewer see what to verify. Give each distinct point enough room to make sense.
+Use the same `Testing` section for validation, including an observed manual result, benchmark, or unusual CI finding. Give the scenario, what happened, what that establishes, and any limit that matters. When behavior is hard to cover automatically and a manual check is useful, put the outstanding check here with its expected observable result. A template's `Validation` section can hold both coverage and manual checks. If it requires separate fields, put automated coverage under Testing and manual checks and observed results under Validation. Leave routine lint, build, typecheck, test counts, and green CI results in CI.
 
-Beyond the template’s required sections, add sections such as `Screenshots`, `Rollout`, or `Performance` only when they make important information easier to find. Keep relevant permission and data boundaries, breaking changes, migrations or backfills, deploy order, feature flags, accepted tradeoffs, and known limitations. Avoid unsupported claims that a change is safe or low risk. State each caveat once, beside its claim.
+Describe an assertion in the present tense (“the test checks…”). Claim a run outcome only when there is evidence of that run. Attribute supplied results you did not observe. Mention a gap when it affects the decision, such as an end-to-end test that exercises the checkout UI with a simulated payment response.
 
-Link documentation when a new or particularly relevant feature, API, or behavior needs explanation. Prefer the specific official section for the version used; a design decision, migration guide, or focused article may explain the choice better. Verify the link and place it beside the relevant point. Explain enough that the PR still makes sense without opening it. Skip generic homepages and a default References section.
+## Finish the draft
 
-Keep useful issue links, attachments, and tool-managed content, including stack blocks. Use issue-closing keywords only when closure is intended.
+Read the draft as if you had missed the discussion. Can you tell why the change is worth making? For each optional section, ask “What would the reviewer lose if I removed this?” Cut repeated points. If one useful detail remains and it reads naturally elsewhere, move it there. For examples ranging from a one-sentence overview to a design tradeoff, see [sample descriptions](references/examples.md).
 
-## Keep evidence honest
-
-Do not repeat CI-enforced validation, even if it also passed locally. Omit routine lint, format, typecheck, build, test counts, coverage figures, and “checks passed/pending” reports. Do not add a Testing or Validation section beyond what the template requires, or run tests just to fill one.
-
-Check the CI configuration when needed to tell what it covers. Include additional testing evidence only when it resolves an important uncertainty that required CI does not cover; hosting a run in GitHub Actions is not itself a reason to include it. Describe regression coverage if it explains the change or is itself the purpose of the PR.
-
-Do not replace CI boilerplate with generic “not tested” boilerplate. Mention a gap only when you can name the specific behavior or risk left unresolved. Keep transient run status in the chat handoff; retain an unresolved acceptance requirement when it matters to review.
-
-Keep these distinctions clear:
-
-- Tests added describe coverage in the diff.
-- Tests observed running support only the result and revision actually checked.
-- Author-reported results must stay attributed.
-- Proposed checks are work still to do.
-
-Missing results do not prove that tests never ran. “I did not test this” does not establish that nobody did. Screenshots show only what was captured; they do not establish interaction testing or resolve an unrelated validation gap. Mocks and demos do not prove real integration. Benchmarks from an older revision do not prove current `HEAD`.
-
-Keep useful manual results or benchmarks with their conditions and limits; link the detailed record. If relevant evidence ran on another revision or a child PR, identify that scope. This is an accuracy rule, not a reason to include CI results. Ask about missing facts that matter instead of guessing.
-
-## Add stack context only when it matters
-
-Describe this layer's changes in the title and Overview. Do not claim changes from earlier PRs. Reviewers can already navigate the stack; skip stack inventories and instructions to review bottom-up.
-
-When a dependency changes how someone should review or use this change, add a short NOTE or IMPORTANT alert above Overview:
-
-```markdown
-> [!IMPORTANT]
-> Keep `accountExport` disabled until #123 adds the permission checks.
-```
-
-Omit the alert for routine parent/child relationships. Recheck the scope when a rebase, split, or merge changes the base.
-
-## Show useful media
-
-Use screenshots when they help assess a UI change or are required. Use a video when required or when the interaction needs motion. Reuse an accurate existing asset, with a short caption explaining what to notice. If you cannot view it, preserve the existing caption without adding claims and tell the user.
-
-Put images, videos, and media placeholders in standalone blocks with short captions by default. For a useful UI comparison, put Before and After one below the other. Use a media table only for a large collection where grouping clearly makes it easier to scan; a single before/after pair or a few assets is not enough. Keep videos standalone when a table would interfere with playback. Do not add media just to fill a layout.
-
-Use regular, visible text for every placeholder, including missing media, links, or facts. Never hide placeholders in HTML comments: editors such as Graphite may conceal them. For example:
-
-```markdown
-Before
-
-TODO screenshot: settings form with the old invalid-email error
-
-After
-
-TODO screenshot: same form showing the new inline error
-```
-
-For a new screen or a required recording, use a standalone line such as `TODO video: show the complete sign-in handoff`. Put video links on their own lines so they can render as players. Keep placeholders plain; no alert boxes are needed.
-
-A request to replace existing screenshots covers those assets, not every PR or possible scenario. Suggest extra captures in chat only when they would help; do not silently add them to the capture list.
-
-Do not invent URLs, put local paths in GitHub, or present generated mockups as execution evidence. Briefly identify mocks or an older recording when that limits what the media shows. Skip recording specifications unless they affect the comparison.
-
-## Cut the AI writing habits
-
-Do not use:
-
-- “This PR…” openers or a first sentence that restates the title.
-- “Not just X, but Y” constructions or groups of three added for rhythm.
-- Scattered inline bolding, bold labels on every bullet, or decorative emoji.
-- Wrap-up or closing sentences. Stop after the last useful detail; keep required links and disclosure footers.
-- Filler such as “comprehensive”, “robust”, “seamless”, “leverage”, “significantly”, or “production-ready”.
-
-Remove file tours, function-call narration, development history, rejected experiments, and repeated explanations. Cut pasted code and diagrams when a short explanation is clearer. Outside required template fields, omit “N/A” sections and lists of unchanged behavior unless they prevent a likely misunderstanding. Keep precise terms and real uncertainty.
-
-Do not hard-wrap PR prose: GitHub renders single line breaks. Keep each paragraph and bullet on one source line; retain deliberate Markdown breaks and code formatting. Wrap `@names` in backticks unless intentionally pinging someone.
-
-Read the finished draft against the repository template, diff, and checked sources. Restore any missing required template sections before saving. For each sentence, ask what it helps the reviewer understand or decide. If you remove this detail, can the reviewer still tell why the change works, what it depends on, and where its limits are? Correct unsupported claims; do not turn possible bugs into settled design decisions.
-
-## Hand it back
-
-Draft or publish according to the user's request, using the relevant operation skill. Writing a description does not authorize code changes, branch repairs, reviews, merges, or extra public comments.
-
-Fallback for an authorized edit: recheck `baseRefName`, `headRefOid`, and the current body; preserve others' edits, pass multiline text through a structured API argument or `--body-file`, and read back the saved title/body.
-
-Follow the shared AI disclosure instructions and the target repository's footer requirements.
-
-In chat, list every unfilled placeholder and anything else the user must edit or supply, including relevant claims or media you could not verify. Flag suspected bugs or acceptance mismatches separately; do not conceal known limitations that matter to review. Placeholders must remain visible in the description and be listed in the handoff. Claim a remote update or upload only after it succeeds.
-
-Read [references/examples.md](references/examples.md) when you need examples of length, stack context, media placeholders, or what to cut.
+Draft in chat or publish as requested. For an authorized remote edit, recheck the base, head, and existing body, preserve concurrent edits, and verify the saved text. Follow the applicable disclosure instructions. Call out any unresolved factual question or visible placeholder in the handoff.
