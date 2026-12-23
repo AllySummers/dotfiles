@@ -21,11 +21,17 @@ If conflicting targets could change a finding’s validity or priority, clarify 
 
 Lead with a short recommendation that refers to finding numbers when useful. Group findings under category headings such as **Bugs**, **Simplifications**, **Tests**, and **Documentation**. Omit empty categories. Use one numbered subheading per finding, such as `### 3. Refresh after an interrupted request drops the draft`. Number across categories, keep those numbers on follow-up, and give new findings new numbers.
 
-Under each numbered finding, use these short paragraphs in order. Omit **Proposed change** when no change is warranted.
+Under each numbered finding, use the following sections in order. Omit **Proposed change** when no change is warranted.
 
 **Problem.** Explain what was reported and what the evidence shows, including the current status and the relevant code location.
 
-**Proposed change.** Describe the recommended change. If you recommend a broader change, briefly describe the smallest viable fix and explain what makes the extra work worthwhile, such as removing duplicated logic or preventing the same failure in other callers. For actionable bugs, give a rough code sketch when it helps the user see how the fix works. For simplifications, a prose description is usually enough. For test changes, give the test case names and describe what should change where needed. Show test code only when it clarifies setup or expected behavior.
+**Proposed change.** For each recommended code fix, including follow-ups, show the key edit in a short fenced diff or code snippet. Use the actual names and surrounding logic from the reviewed snapshot. A few changed lines with enough context to locate the edit usually suffice. Keep the examples even in long reports and trim repetitive prose. If the exact implementation is uncertain, label the sketch as pseudocode.
+
+- For a change across several components, a short before-and-after call sequence can show how responsibility moves between them.
+- For simplifications, show a small before-and-after example when it makes the improvement clearer. A straightforward deletion or rename can fit in one sentence.
+- For tests, give the case names and any change in expected behavior. Show test code only when it clarifies the setup or assertion.
+
+Use prose for details the example leaves out. When recommending a broader change, briefly explain why the extra work is worthwhile compared with the smallest viable fix.
 
 **Assessment.** Give the recommendation and why, including the impact and rough complexity when they inform the decision. Link to the code and original findings where available.
 
