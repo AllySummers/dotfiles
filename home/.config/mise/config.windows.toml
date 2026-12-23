@@ -1,4 +1,4 @@
-# Loaded by mise on Windows only (requires auto_env = true in ~/.miserc.toml).
+# Loaded by mise on Windows only (requires auto_env = true in ~/.config/mise/miserc.toml).
 
 # Editor settings: merge shared settings and app overrides.
 [dotfiles]

@@ -23,7 +23,6 @@ BLACKSMITH_DISABLE_AUTO_UPDATE = "1"
 ENTIRE_TELEMETRY_OPTOUT = true
 
 [dotfiles]
-"~/.miserc.toml" = { mode = "symlink" }
 "~/.zshenv" = { mode = "symlink" }
 "~/.zprofile" = { mode = "symlink" }
 "~/.zshrc" = { mode = "symlink" }
@@ -33,6 +32,7 @@ ENTIRE_TELEMETRY_OPTOUT = true
 "~/.config/sheldon/plugins.toml" = { mode = "symlink" }
 "~/.config/atuin/config.toml" = { mode = "symlink" }
 "~/.config/worktrunk/config.toml" = { mode = "symlink" }
+"~/.config/mise/miserc.toml" = { mode = "symlink" }
 "~/.config/mise/config.toml" = { mode = "symlink" }
 "~/.config/mise/config.macos.toml" = { mode = "symlink" }
 "~/.config/mise/config.linux.toml" = { mode = "symlink" }
@@ -88,7 +88,7 @@ uv = "latest"
 delta = "latest"
 ripgrep = "latest"
 bat = "latest"
-fzf = "0.75.0"
+fzf = "0.76.0"
 hk = "latest"
 fd = "latest"
 aube = "latest"
@@ -106,7 +106,7 @@ graphite = "latest"
 codex = "latest"
 tombi = "latest"
 # 1password = "latest"
-entire = "0.14.0"
+entire = "0.14.1"
 arbitre = "latest"
 "github:github/copilot-cli" = "latest"
 worktrunk = "latest"
@@ -125,7 +125,7 @@ version = "30.0.0"
 postinstall = { run = "mise run --skip-tools --no-deps dotfiles:completions:qsv", when = "install" }
 
 [tools."npm:ctx7"]
-version = "0.13.3"
+version = "0.13.8"
 lazy = true
 lazy_bins = ["ctx7"]
 

@@ -1,4 +1,4 @@
-# Loaded by mise on macOS only (requires auto_env = true in ~/.miserc.toml).
+# Loaded by mise on macOS only (requires auto_env = true in ~/.config/mise/miserc.toml).
 
 [tools]
 # The upstream-verified CLI falls below npm's download-count threshold.

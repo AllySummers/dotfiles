@@ -2,8 +2,8 @@
 # Guest-side dotfiles installer. Runs INSIDE a VM or container.
 #
 # 1. Installs git + curl + mise (minimum bootstrap prerequisites).
-# 2. Clones the dotfiles repo to ~/.dotfiles and seeds ~/.miserc.toml plus the
-#    global mise config and matching platform config so they are readable.
+# 2. Clones the dotfiles repo to ~/.dotfiles and seeds the global miserc,
+#    global mise config, and matching platform config under ~/.config/mise.
 # 3. Runs 'mise bootstrap --yes' from $HOME, which reads the global config
 #    and handles the rest:
 #      a. [bootstrap.packages]         — brew formulae and casks, apt/pacman/dnf
@@ -152,7 +152,7 @@ apply_dotfiles() {
   # Seed the early-init miserc and the global mise config (plus the platform
   # config, if any) so mise bootstrap can read them before the dotfiles phase.
   mkdir -p "$HOME/.config/mise"
-  seed_file "$DOTFILES_DIR/home/.miserc.toml" "$HOME/.miserc.toml"
+  seed_file "$DOTFILES_DIR/home/.config/mise/miserc.toml" "$HOME/.config/mise/miserc.toml"
   seed_file "$DOTFILES_DIR/home/.config/mise/config.toml" "$HOME/.config/mise/config.toml"
   if [ "$PLATFORM" = "macos" ]; then
     seed_file "$DOTFILES_DIR/home/.config/mise/config.macos.toml" "$HOME/.config/mise/config.macos.toml"
@@ -173,6 +173,7 @@ seed_file() {
     warn "Keeping existing $dest (differs from dotfiles)"
   fi
   case "$dest" in
+    */.config/mise/miserc.toml) ;;
     */.config/mise/*) mise trust --yes "$dest" ;;
   esac
 }
