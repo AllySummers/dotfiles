@@ -100,7 +100,7 @@ glow = "latest"
 
 # dev tools
 gh = "latest"
-"github:microsoft/apm" = "0.40.2"
+"github:microsoft/apm" = "1.0.0"
 pitchfork = "latest"
 graphite = "latest"
 codex = "latest"
