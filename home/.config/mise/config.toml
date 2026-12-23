@@ -107,7 +107,7 @@ codex = "latest"
 tombi = "latest"
 # 1password = "latest"
 entire = "0.14.0"
-jactionlint = "latest"
+arbitre = "latest"
 "github:github/copilot-cli" = "latest"
 worktrunk = "latest"
 
