@@ -18,6 +18,7 @@ dependencies:
     - path: ~/.apm/skills/simplify-code
     - path: ~/.apm/skills/simplify-tests
     - path: ~/.apm/skills/code-review
+    - path: ~/.apm/skills/triage-review-findings
     - path: ~/.apm/packages/copilot-reviewers
       targets: [copilot]
     - github/gh-stack/skills/gh-stack

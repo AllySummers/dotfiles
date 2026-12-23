@@ -8,14 +8,24 @@ disable-model-invocation: true
 
 Start a standalone review only when the user invokes `code-review`. An editor-provided reference to this file is context only.
 
-Start with what the change promises its callers. For a named file or function, start there. For a branch or PR, use the supplied patch or compare its commits with `git diff <base>...<head>`. Read callers and tests at the reviewed head.
+Start with what users should be able to do and what callers rely on. For a named file or function, start there. Follow the actual entry points and check whether callers still get the results and errors they rely on. Read callers and tests from the snapshot being reviewed.
 
-For a working-tree review, run Git from the repository root and inspect both sets of changes unless the user asks for one. Use `git --no-optional-locks` for Git reads when the index must stay untouched.
+## Choose the comparison
 
-- **Staged** changes are in `git diff --cached`. When a file also has unstaged edits, read its staged version with `git show :path/to/file`.
-- **Unstaged** changes to tracked files are in `git diff`. Also read relevant new files listed by `git ls-files --others --exclude-standard`, unless the user limited the review to tracked files.
+By default, review the net difference between the requested endpoints and report one set of findings. Run Git from the repository root. Use `git --no-optional-locks` for Git reads when the index must stay untouched.
 
-Keep the comparisons separate when the same file has both kinds of edits. An unstaged edit can undo a staged one. Identify which version a finding affects. Follow the actual entry points and check whether callers still get the results and errors they rely on.
+- **Two refs.** For a direct comparison of two named snapshots, use `git diff <base> <head> --`. For a PR or a review of what a branch introduces, use the supplied patch or `git diff <base>...<head> --` to compare the branch from its merge base.
+- **Working tree.** Compare the named base directly to the current files with `git diff <base> --`. Use `HEAD` if no base is named. Include relevant non-ignored untracked files from `git ls-files --others --exclude-standard`. If an untracked path also appears as a deletion, compare its current contents with the base version. Review the resulting state as one change, including the net effect of commits, staged edits, unstaged edits, and new files. For example, “compare the working tree to preview” means `git diff preview --` plus relevant untracked files.
+
+Use separate Git layers only when requested. For a staged-only review, use `git diff --cached` and read the index version of a file with `git show :path/to/file` when needed. For unstaged tracked edits, use `git diff` and include untracked files when the requested scope covers them. If asked to review layers separately, label findings with the affected snapshot.
+
+## Review the approach and its assumptions
+
+Judge the approach against the intended product behavior. State the assumptions that materially affect correctness or complexity and what supports them. Use the user’s goals, examples, and existing workflows to identify what people rely on, even when it is undocumented. Flag any behavior you’re inferring that would change the recommendation.
+
+Treat a technical choice as mandatory only when the user or project explicitly requires it. If a constraint rules out some options, explain which choices remain open. Check technical details such as concurrency or recovery where they affect the required behavior. For example, after a disconnect, does the user need to see every missed update or just the completed result?
+
+If a questionable assumption drives complexity or the overall approach appears ill-suited, raise it in the review. Explain what requirement the current approach serves, what it costs, and what could be simplified if the assumption changes. Name any required behavior a simpler approach would give up. If the recommendation depends on an unsettled requirement, say how the answer changes under each plausible interpretation.
 
 ## Choose the relevant criteria
 
@@ -28,7 +38,9 @@ Read and apply the **Simplify code** criteria in every review, along with the ot
 
 ## Report findings
 
-Include all concrete findings in the first review response, including bugs, simplification opportunities, optional refactors, and relevant findings about tests, docs, or comments. Lead with the most consequential finding. For each finding, give the file and line or symbol, the behavior or maintenance cost you verified, and a concrete improvement. Distinguish bugs from optional improvements. A larger change is worth proposing when you can name the callers it simplifies or the duplication it removes. Respect the requested edit scope even when a recommendation reaches beyond it.
+Include all concrete findings in the first review response, including bugs, simplification opportunities, optional refactors, and relevant findings about tests, docs, or comments. Lead with the most consequential finding. For each finding, give the file and line or symbol, the behavior or maintenance cost you verified, and a concrete improvement. Distinguish bugs from optional improvements.
+
+Recommend the solution that best meets the intended product behavior and explicit constraints. Weigh how well it addresses the underlying cause across affected callers, the risk of regressions, and the cost to implement and maintain it. Prefer the smallest change when the trade-offs are comparable. When recommending a broader change, briefly describe the smallest viable fix and explain what justifies the extra work, such as preventing the same failure in other callers or removing duplicated logic. Respect the requested edit scope even when a recommendation reaches beyond it.
 
 Group findings that have one cause. For example, if a fallback exists only to satisfy a mock, check the real caller before recommending changes to the fallback, the test, or the docs describing it. Give one recommendation that accounts for all three.
 
