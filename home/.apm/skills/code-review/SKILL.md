@@ -14,8 +14,9 @@ Start with what users should be able to do and what callers rely on. For a named
 
 By default, review the net difference between the requested endpoints and report one set of findings. Run Git from the repository root. Use `git --no-optional-locks` for Git reads when the index must stay untouched.
 
-- **Two refs.** For a direct comparison of two named snapshots, use `git diff <base> <head> --`. For a PR or a review of what a branch introduces, use the supplied patch or `git diff <base>...<head> --` to compare the branch from its merge base.
-- **Working tree.** Compare the named base directly to the current files with `git diff <base> --`. Use `HEAD` if no base is named. Include relevant non-ignored untracked files from `git ls-files --others --exclude-standard`. If an untracked path also appears as a deletion, compare its current contents with the base version. Review the resulting state as one change, including the net effect of commits, staged edits, unstaged edits, and new files. For example, “compare the working tree to preview” means `git diff preview --` plus relevant untracked files.
+- **Supplied patch.** When asked to review a patch, review the changes it contains. If the user asks for a branch, PR, or ref comparison and supplies a patch for context, use the requested revisions.
+- **Two refs.** For a direct comparison of two named snapshots, use `git diff <base> <head> --`. For a PR or a review of what a branch introduces, use `git diff <base>...<head> --` to compare the branch from its merge base.
+- **Working tree.** Compare the named base directly to the current files with `git diff <base> --`. Use `HEAD` if no base is named. Use `git ls-files --others --exclude-standard` to include all non-ignored untracked files within the requested review scope. If an untracked path also appears as a deletion, compare its current contents with the base version. Review the resulting state as one change, including the net effect of commits, staged edits, unstaged edits, and new files. For example, “compare the working tree to preview” means `git diff preview --` plus all in-scope, non-ignored untracked files.
 
 Use separate Git layers only when requested. For a staged-only review, use `git diff --cached` and read the index version of a file with `git show :path/to/file` when needed. For unstaged tracked edits, use `git diff` and include untracked files when the requested scope covers them. If asked to review layers separately, label findings with the affected snapshot.
 
@@ -33,10 +34,10 @@ If a questionable assumption drives complexity or the overall approach appears i
 
 Read and apply the **Simplify code** criteria in every review, along with the other linked **Review criteria** sections that are relevant. If the host stores skills separately, locate the linked skill by name. Edit files only when the user asks for fixes.
 
-- [Simplify code](../simplify-code/SKILL.md#review-criteria) for names, control flow, abstractions, fallbacks, and refactors that could make the whole change easier to follow.
-- [Simplify tests](../simplify-tests/SKILL.md#review-criteria) when tests change or a change in behavior raises a question about coverage.
-- [Clarify docs](../clarify-docs/SKILL.md#review-criteria) when prose changes, a documented promise might be stale, or a reader needs guidance.
-- [Write better comments](../write-better-comments/SKILL.md#review-criteria) when a comment may mislead a maintainer or a non-obvious constraint needs explaining.
+- [Simplify code](../simplify-code/SKILL.md) for names, control flow, abstractions, fallbacks, and refactors that could make the whole change easier to follow.
+- [Simplify tests](../simplify-tests/SKILL.md) when tests change or a change in behavior raises a question about coverage.
+- [Clarify docs](../clarify-docs/SKILL.md) when prose changes, a documented promise might be stale, or a reader needs guidance.
+- [Write better comments](../write-better-comments/SKILL.md) when a comment may mislead a maintainer or a non-obvious constraint needs explaining.
 
 ## Report findings
 
