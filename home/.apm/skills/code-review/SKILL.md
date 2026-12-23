@@ -19,6 +19,8 @@ By default, review the net difference between the requested endpoints and report
 
 Use separate Git layers only when requested. For a staged-only review, use `git diff --cached` and read the index version of a file with `git show :path/to/file` when needed. For unstaged tracked edits, use `git diff` and include untracked files when the requested scope covers them. If asked to review layers separately, label findings with the affected snapshot.
 
+For a diff review, check each suspected bug against the comparison base. Explain how the change introduces the bug, makes an existing bug reachable, or worsens its impact. If the issue already existed and the change leaves its reach and impact unchanged, report it separately as pre-existing only when relevant and explain the connection. If you cannot verify the baseline, say that the origin is uncertain.
+
 ## Review the approach and its assumptions
 
 Judge the approach against the intended product behavior. State the assumptions that materially affect correctness or complexity and what supports them. Use the user’s goals, examples, and existing workflows to identify what people rely on, even when it is undocumented. Flag any behavior you’re inferring that would change the recommendation.
@@ -38,7 +40,9 @@ Read and apply the **Simplify code** criteria in every review, along with the ot
 
 ## Report findings
 
-Include all concrete findings in the first review response, including bugs, simplification opportunities, optional refactors, and relevant findings about tests, docs, or comments. Lead with the most consequential finding. For each finding, give the file and line or symbol, the behavior or maintenance cost you verified, and a concrete improvement. Distinguish bugs from optional improvements.
+Include all concrete findings in the first review response, including bugs, simplification opportunities, optional refactors, and relevant findings about tests, docs, or comments. Lead with the most consequential finding. Use a short numbered heading for each finding, with one sequence across categories. Keep each number on follow-up, even if findings are reordered or resolved. Give new findings the next unused numbers.
+
+For each finding, give the file and line or symbol, the behavior or maintenance cost you verified, and a concrete improvement. Distinguish bugs from optional improvements.
 
 Recommend the solution that best meets the intended product behavior and explicit constraints. Weigh how well it addresses the underlying cause across affected callers, the risk of regressions, and the cost to implement and maintain it. Prefer the smallest change when the trade-offs are comparable. When recommending a broader change, briefly describe the smallest viable fix and explain what justifies the extra work, such as preventing the same failure in other callers or removing duplicated logic. Respect the requested edit scope even when a recommendation reaches beyond it.
 
