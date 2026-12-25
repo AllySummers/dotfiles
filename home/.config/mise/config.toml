@@ -100,7 +100,7 @@ glow = "latest"
 
 # dev tools
 gh = "latest"
-"github:microsoft/apm" = "1.0.0"
+"github:microsoft/apm" = "1.0.1"
 pitchfork = "latest"
 graphite = "latest"
 codex = "latest"
@@ -117,7 +117,7 @@ postinstall.run = "mise run --skip-tools --no-deps dotfiles:completions:bundled"
 postinstall.when = "install"
 
 [tools.killport]
-version = "2.0.2"
+version = "2.0.3"
 postinstall = { run = "mise run --skip-tools --no-deps dotfiles:completions:bundled", when = "install" }
 
 [tools.qsv]
