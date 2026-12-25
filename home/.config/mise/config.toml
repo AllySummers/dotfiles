@@ -103,7 +103,6 @@ gh = "latest"
 "github:microsoft/apm" = "1.0.1"
 pitchfork = "latest"
 graphite = "latest"
-codex = "latest"
 tombi = "latest"
 # 1password = "latest"
 entire = "0.14.1"
@@ -128,6 +127,16 @@ postinstall = { run = "mise run --skip-tools --no-deps dotfiles:completions:qsv"
 version = "0.13.8"
 lazy = true
 lazy_bins = ["ctx7"]
+
+[tools.codex]
+version = "latest"
+lazy = true
+lazy_bins = ["codex"]
+
+[tools.claude]
+version = "latest"
+lazy = true
+lazy_bins = ["claude"]
 
 # [tools."http:blacksmith"]
 # version = "0.7.109"
