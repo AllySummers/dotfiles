@@ -4,6 +4,9 @@
 [tool_alias]
 graphite.backend = "npm:@withgraphite/graphite-cli"
 
+[task_config]
+shell = "mise"
+
 # Editor settings: merge shared settings and app overrides.
 [dotfiles]
 "~/AppData/Roaming/Code/User/settings.json/shared" = { source = "~/.dotfiles/templates/editors/settings.jsonc", merge = true, format = "jsonc", template = "tera" }
