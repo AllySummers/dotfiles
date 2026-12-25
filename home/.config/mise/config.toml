@@ -102,7 +102,6 @@ glow = "latest"
 gh = "latest"
 "github:microsoft/apm" = "1.0.1"
 pitchfork = "latest"
-graphite = "latest"
 tombi = "latest"
 # 1password = "latest"
 entire = "0.14.1"
@@ -137,6 +136,11 @@ lazy_bins = ["codex"]
 version = "latest"
 lazy = true
 lazy_bins = ["claude"]
+
+[tools.graphite]
+version = "latest"
+lazy = true
+lazy_bins = ["gt"]
 
 # [tools."http:blacksmith"]
 # version = "0.7.109"

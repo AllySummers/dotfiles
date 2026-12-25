@@ -1,5 +1,9 @@
 # Loaded by mise on Windows only (requires auto_env = true in ~/.config/mise/miserc.toml).
 
+# Select the Windows-compatible Graphite backend.
+[tool_alias]
+graphite.backend = "npm:@withgraphite/graphite-cli"
+
 # Editor settings: merge shared settings and app overrides.
 [dotfiles]
 "~/AppData/Roaming/Code/User/settings.json/shared" = { source = "~/.dotfiles/templates/editors/settings.jsonc", merge = true, format = "jsonc", template = "tera" }
