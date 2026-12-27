@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Install Atuin recording hooks and macOS notifications"
+#MISE description="Install Atuin recording hooks and the Codex notification on macOS"
 #MISE raw=true
 
 set -euo pipefail
@@ -12,11 +12,8 @@ mise dotfiles apply \
 
 atuin setup --only --no-import --agent-history --agents claude-code,codex,copilot
 
-# Completion notifications use macOS applications.
+# The Codex completion notification uses terminal-notifier, a macOS application.
 [[ $(uname -s) == Darwin ]] || exit 0
-if [[ -d /Applications/Claude.app ]]; then
-  mise --cd "$HOME" run agent:claude-notify-setup
-fi
 
 add_notification() (
   local settings=$1 notify=$2 temp
@@ -42,10 +39,8 @@ add_notification() (
 )
 
 mise_command="\"$(command -v mise)\" --cd \"$HOME\""
-claude_notify="$mise_command run --quiet --raw agent:claude-notify"
 # The VS Code extension sets this variable in its app-server environment.
 # shellcheck disable=SC2016
 codex_notify='if [ "${CODEX_INTERNAL_ORIGINATOR_OVERRIDE:-}" = codex_vscode ]; then '"$mise_command"' run --quiet --raw agent:codex-notify; fi'
 
-add_notification "$HOME/.claude/settings.json" "$claude_notify"
 add_notification "$HOME/.codex/hooks.json" "$codex_notify"

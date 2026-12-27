@@ -237,7 +237,7 @@ run = "exec atuin mcp"
 run_windows = "atuin mcp"
 
 [tasks."dotfiles:agent:hooks"]
-description = "Apply Atuin agent hooks and macOS notifications"
+description = "Apply Atuin agent hooks and the Codex notification on macOS"
 run = [
   'mise dotfiles apply "{{ env.HOME }}/.config/mise/tasks/agent"',
   { task = "agent:atuin-setup:hooks" },
