@@ -17,6 +17,12 @@ minimum_release_age_excludes = [
   "gh",
 ]
 
+# Link skills after every install, and remove the links of deleted entries.
+[settings.skills]
+global_dirs = [".agents/skills", ".claude/skills"]
+auto_sync = true
+prune = true
+
 [settings.self_update]
 minimum_release_age = "6h"
 auto = true
@@ -24,6 +30,12 @@ auto = true
 [env]
 BLACKSMITH_DISABLE_AUTO_UPDATE = "1"
 ENTIRE_TELEMETRY_OPTOUT = true
+
+# Where the agents keep their config; agent:setup applies every dotfile under these.
+# vars can't hold arrays, so each is a list of quoted paths.
+[vars]
+agent_paths = '"~/.claude" "~/.claude.json" "~/.codex" "~/.copilot"'
+agent_paths_os = ""  # set in config.macos.toml and config.windows.toml
 
 # ~/.config/mise itself is a link to this directory, made once by
 # `mise bootstrap --config-dir home/.config/mise`, so it has no entry here.
@@ -37,8 +49,11 @@ ENTIRE_TELEMETRY_OPTOUT = true
 "~/.config/sheldon/plugins.toml" = { mode = "symlink" }
 "~/.config/atuin/config.toml" = { mode = "symlink" }
 "~/.config/worktrunk/config.toml" = { mode = "symlink" }
-# Copy APM sources as regular files while preserving its generated state.
-"~/.apm" = { mode = "copy" }
+# Shared agent instruction. Codex has one global file, so it gets a block there.
+"~/.claude/rules/ai-disclosure.md" = { source = "~/.dotfiles/agents/ai-disclosure.md", mode = "symlink" }
+"~/.copilot/instructions/ai-disclosure.instructions.md" = { source = "~/.dotfiles/agents/ai-disclosure.instructions.md.tera", mode = "template" }
+"~/.codex/AGENTS.md/ai-disclosure" = { source = "~/.dotfiles/agents/ai-disclosure.md", comment = "<!--" }
+"~/.copilot/agents" = { source = "~/.dotfiles/agents/copilot", mode = "symlink-each" }
 # Only the Atuin server entry is owned; preserve each client's other servers.
 "~/.claude.json/atuin" = { source = "~/.dotfiles/templates/agents/atuin-mcp.json", merge = true, template = "tera" }
 "~/.copilot/mcp-config.json/atuin" = { source = "~/.dotfiles/templates/agents/atuin-copilot-mcp.json", merge = true, template = "tera" }
@@ -101,7 +116,6 @@ qsv = "30.0.0"
 
 # dev tools
 gh = "latest"
-"github:microsoft/apm" = "1.0.1"
 pitchfork = "latest"
 tombi = "latest"
 # 1password = "latest"
@@ -138,6 +152,20 @@ lazy_bins = ["gt"]
 # checksum_expr = '"sha256:" + split(trim(body), " ")[0]'
 # version_list_url = "https://clireleases.blacksmith.sh/cli/version.json"
 # version_json_path = ".version"
+
+# Agent skills. Local ones are linked, so edits apply at once.
+[skills]
+gh-stack.source = "github:github/gh-stack"
+pr-description.source = "path:~/.dotfiles/agents/skills/pr-description"
+capture-ui.source = "path:~/.dotfiles/agents/skills/capture-ui"
+address-pr-comments.source = "path:~/.dotfiles/agents/skills/address-pr-comments"
+address-feedback.source = "path:~/.dotfiles/agents/skills/address-feedback"
+write-better-comments.source = "path:~/.dotfiles/agents/skills/write-better-comments"
+clarify-docs.source = "path:~/.dotfiles/agents/skills/clarify-docs"
+simplify-code.source = "path:~/.dotfiles/agents/skills/simplify-code"
+simplify-tests.source = "path:~/.dotfiles/agents/skills/simplify-tests"
+code-review.source = "path:~/.dotfiles/agents/skills/code-review"
+triage-review-findings.source = "path:~/.dotfiles/agents/skills/triage-review-findings"
 
 [completions]
 betterleaks = "betterleaks completion {shell}"
@@ -194,24 +222,14 @@ depends = [{ tag = "bootstrap" }]
 # Rerun after upgrading Atuin to update its mod. The Atuin config enables thread
 # capture; run `atuin threads import` to import older conversations.
 [tasks."agent:setup"]
-description = "Refresh agent instructions, Atuin hooks, MCP and mod, and Context7"
+description = "Link agent skills and instructions, and set up Atuin hooks, MCP and mod, and Context7"
 raw = true
-usage = '''
-flag "-f --force" help="Force APM install and replace the Copilot and Codex global AGENTS.md files"
-'''
 run = [
-  # Copy the APM sources, then install and compile the shared instructions.
-  'mise dotfiles apply --force --yes "{{ env.HOME }}/.apm"',
-  "apm install --global{% if usage.force %} --force{% endif %}",
-  # they don't support instructions files so they just get deleted i guess
-  '{% if usage.force %}rm -fv "{{ env.HOME }}/.copilot/AGENTS.md" "{{ env.HOME }}/.codex/AGENTS.md"{% endif %}',
-  "apm compile --global",
+  "mise skills sync --global",
+  "mise dotfiles apply {{ vars.agent_paths }} {{ vars.agent_paths_os }}",
   { task = "agent:hooks" },
-  # Atuin MCP registrations for the agent clients.
-  '''mise dotfiles apply "{{ env.HOME }}/.codex/config.toml" "{{ env.HOME }}/.claude.json" "{{ env.HOME }}/.copilot/mcp-config.json"{% if os() == "macos" %} "{{ env.HOME }}/Library/Application Support/Claude/claude_desktop_config.json"{% elif os() == "windows" %} "{{ env.HOME }}/AppData/Roaming/Claude/claude_desktop_config.json"{% endif %}''',
   # The Atuin mod (/atuin pane) in Claude Code and Codex.
   "atuin setup --only --no-import --mods --agents claude-code,codex",
-  # Context7 runs after APM compile so its rules are added to the generated files.
   # VS Code's Copilot harness reads ~/.copilot like Copilot CLI, so --copilot covers
   # both; --vscode targets only the deprecated Local harness's profile files.
   "ctx7 setup --claude --copilot --codex --mcp --yes",

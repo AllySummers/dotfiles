@@ -4,6 +4,9 @@
 [tool_alias]
 graphite.backend = "npm:@withgraphite/graphite-cli"
 
+[vars]
+agent_paths_os = '"~/AppData/Roaming/Claude"'
+
 [task_config]
 shell = "mise"
 

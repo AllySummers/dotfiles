@@ -42,7 +42,7 @@ docker run --rm -it ubuntu:24.04 bash -c 'apt-get update && apt-get install -y c
 - **atuin** — shell history
 - **git** — base gitconfig with machine-local overrides via include
 - **VS Code / VS Code Insiders** — shared JSONC settings and editor-specific keys, merged per platform
-- **AI agents** — Atuin command history, notifications on macOS and optional shared instructions
+- **AI agents** — Atuin command history, notifications on macOS, shared skills and instructions
 
 ## agent setup
 
@@ -53,9 +53,8 @@ conversations sync only after `atuin login`. On macOS, setup also adds a
 completion notification for the Codex extension in VS Code.
 
 ```sh
-mise run agent:setup          # shared instructions (APM), hooks, Atuin MCP and mod, Context7
-mise run agent:setup --force  # also replace the global Copilot and Codex AGENTS.md files
-mise run agent:hooks          # only the recording hooks and the Codex notification
+mise run agent:setup  # skills, shared instructions, hooks, Atuin MCP and mod, Context7
+mise run agent:hooks  # only the recording hooks and the Codex notification
 ```
 
 Atuin MCP is configured for Codex, Claude Code and Copilot, plus Claude Desktop
@@ -64,7 +63,12 @@ agents after setup, and rerun `agent:setup` after upgrading Atuin to update its
 mod.
 Review new Codex hooks in Settings → Hooks or with `/hooks`.
 
-The [shared disclosure instruction](home/.apm/instructions/ai-disclosure.instructions.md)
+[Shared skills](agents/skills) are linked into `~/.agents/skills` and
+`~/.claude/skills` by `mise install`, so edits apply at once. To add one, create
+its directory and add it to `[skills]` in the global `config.toml`. Skills that
+come with installed tools, such as hk and worktrunk, are linked too.
+
+The [shared disclosure instruction](agents/ai-disclosure.md)
 uses a short footer for text posted on my behalf. It follows each project's
 requirements when they differ.
 
@@ -96,7 +100,7 @@ separate zsh process Usage starts for delegation.
 2. **`[dotfiles]` apply** — creates symlinks and merges editor settings
 3. **`[bootstrap.settings.macos.defaults]`** — writes macOS system preferences
 4. **`[bootstrap.user]`** — sets the login shell to zsh
-5. **`mise install [tools]`** — installs the configured tools from the global config
+5. **`mise install [tools]`** — installs the configured tools from the global config and links agent skills
 6. **`[tasks.bootstrap]`** — installs atuin agent hooks and applies custom app icons on macOS
 
 ## repo layout
@@ -110,6 +114,10 @@ home/.config/zsh/                     -> ~/.config/zsh/  (symlink-each; keeps un
 home/.config/sheldon/plugins.toml     -> ~/.config/sheldon/plugins.toml
 home/.config/atuin/config.toml        -> ~/.config/atuin/config.toml
 home/.config/mise/                    <- ~/.config/mise  (one directory link, made by bootstrap)
+agents/skills/<name>/                 -> ~/.agents/skills/<name>, ~/.claude/skills/<name>
+agents/copilot/                       -> ~/.copilot/agents/  (symlink-each)
+agents/ai-disclosure.md               -> ~/.claude/rules/, a block in ~/.codex/AGENTS.md
+agents/ai-disclosure.instructions.md.tera (wraps the same text for ~/.copilot/instructions/)
 templates/editors/settings.jsonc (shared editor settings and portable mise path)
 templates/editors/vscode.json         (VS Code / Insiders update mode and theme)
 home/.vscode/extensions/cursor-dotfiles/ -> ~/.vscode/extensions/cursor-dotfiles

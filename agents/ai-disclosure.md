@@ -1,7 +1,3 @@
----
-description: Add an AI disclosure footer only to content posted to external services
----
-
 ## AI disclosure
 
 Add the disclosure footer ONLY to text you post or send on the user's behalf to
