@@ -3,6 +3,5 @@
 /home/.config/zsh/local-post.zsh
 /home/.config/zsh/secrets.zsh
 /home/.config/mise/*.local.toml
-/home/dot_gitconfig.local
 .vscode/settings.json
 node_modules

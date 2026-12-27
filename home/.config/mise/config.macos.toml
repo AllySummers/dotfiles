@@ -279,7 +279,7 @@ run = [
 [tasks.icons]
 description = "Apply custom icons to VS Code, Insiders and Kitty, then restart the Dock"
 tags = ["bootstrap"]
-run_windows = [] # mise validates that this task has a Windows equivalent, even though it doesn't actually run on Windows
+run_windows = []  # mise validates that this task has a Windows equivalent, even though it doesn't actually run on Windows
 run = '''
 set -e
 assets="$HOME/.dotfiles/assets"

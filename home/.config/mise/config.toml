@@ -1,3 +1,6 @@
+# [completions] for tools from any backend needs 2026.12.9.
+min_version = "2026.12.9"
+
 [settings]
 experimental = true
 dotfiles.root = "~/.dotfiles/home"
@@ -60,7 +63,7 @@ ENTIRE_TELEMETRY_OPTOUT = true
 
 [tool_alias]
 # hyperfine in vfox or whatever is broken with 2.0 for now?
-hyperfine.backend = 'github:sharkdp/hyperfine'
+hyperfine.backend = "github:sharkdp/hyperfine"
 
 [tools]
 # shell / dotfiles

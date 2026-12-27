@@ -10,8 +10,6 @@
 	conflictStyle = zdiff3
 [gpg]
 	format = ssh
-[oh-my-zsh]
-	hide-dirty = 1
 [core]
 	pager = delta
 [interactive]
