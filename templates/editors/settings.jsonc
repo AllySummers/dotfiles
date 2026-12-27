@@ -142,7 +142,7 @@
   "json.schemaDownload.enable": true,
   "markdown.preview.doubleClickToSwitchToEditor": false,
   "merge-conflict.autoNavigateNextConflict.enabled": false,
-  "mise.binPath": "{% if os() == 'windows' %}{{ env.HOME | replace(from='\\', to='/') }}/AppData/Local/mise/mise.exe{% else %}{{ env.HOME }}/.local/bin/mise{% endif %}",
+  "mise.binPath": "{{ mise_bin | replace(from='\\', to='/') }}",
   "mise.configureExtensionsAutomatically": false,
   "peacock.affectActivityBar": false,
   "peacock.affectSashHover": false,

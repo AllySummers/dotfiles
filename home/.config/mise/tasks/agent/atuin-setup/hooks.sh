@@ -41,7 +41,7 @@ add_notification() (
   fi
 )
 
-mise_command="\"$HOME/.local/bin/mise\" --cd \"$HOME\""
+mise_command="\"$(command -v mise)\" --cd \"$HOME\""
 claude_notify="$mise_command run --quiet --raw agent:claude-notify"
 # The VS Code extension sets this variable in its app-server environment.
 # shellcheck disable=SC2016

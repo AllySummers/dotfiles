@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "atuin": {
-      "command": "{% if os() == 'windows' %}{{ env.HOME | replace(from='\\', to='/') }}/AppData/Local/mise/mise.exe{% else %}{{ env.HOME }}/.local/bin/mise{% endif %}",
+      "command": "{{ mise_bin | replace(from='\\', to='/') }}",
       "args": [
         "--cd",
         "{{ env.HOME | replace(from='\\', to='/') }}",
