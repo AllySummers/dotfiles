@@ -8,6 +8,9 @@
     "editor.tabSize": 2
   },
   "application.shellEnvironmentResolutionTimeout": 30,
+  "chat.editor.localAgent.enabled": false,
+  "chat.defaultToCopilotHarness": true,
+  "chat.editor.preferCopilotHarness": true,
   "chat.editing.alwaysSaveWithGeneratedChanges": true,
   "chat.tools.terminal.outputLocation": "terminal",
   "chat.tools.terminal.terminalProfile.linux": {
@@ -247,5 +250,6 @@
   "git.detectWorktrees": true,
   "git.enableCommitSigning": true,
   "scm.repositories.selectionMode": "multiple",
-  "scm.countBadge": "focused"
+  "scm.countBadge": "focused",
+  
 }
