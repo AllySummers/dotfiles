@@ -13,8 +13,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/AllySummers/dotfiles/main/se
 [setup.sh](setup.sh) targets macOS, Arch, Ubuntu and Debian. It installs
 prerequisites and mise, clones this repo to `~/.dotfiles`, seeds the mise config
 and runs `mise bootstrap --yes`. This can install packages, change the login
-shell and apply macOS preferences. To try it in a disposable environment from
-a checkout, run `mise run setup-vm arch` with Docker available.
+shell and apply macOS preferences.
 
 Flags:
 

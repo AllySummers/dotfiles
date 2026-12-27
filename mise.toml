@@ -8,7 +8,7 @@ usage = "latest"
 experimental = true
 
 [task_config]
-includes = ["tasks", "home/.config/mise/tasks"]
+includes = ["home/.config/mise/tasks"]
 
 [hooks]
 postinstall = ["hk install --mise --quiet"]
