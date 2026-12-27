@@ -5,10 +5,7 @@
 set -euo pipefail
 umask 077
 
-mise dotfiles apply \
-  "$HOME/.config/mise/tasks/agent" \
-  "$HOME/.codex/config.toml" \
-  "$HOME/.claude/settings.json"
+mise dotfiles apply "$HOME/.codex/config.toml" "$HOME/.claude/settings.json"
 
 atuin setup --only --no-import --agent-history --agents claude-code,codex,copilot
 

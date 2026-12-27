@@ -6,28 +6,32 @@ My personal dotfiles, managed with [mise](https://mise.jdx.dev) `[dotfiles]`.
 
 ## quick start
 
+Needs `curl` and mise 2026.12.9 or later.
+
 ```sh
-bash <(curl -fsSL https://raw.githubusercontent.com/AllySummers/dotfiles/main/setup.sh)
+curl -fsSL https://mise.run | sh
+~/.local/bin/mise bootstrap --yes --from https://github.com/AllySummers/dotfiles.git --from-dir ~/.dotfiles --config-dir home/.config/mise
 ```
 
-[setup.sh](setup.sh) targets macOS, Arch, Ubuntu and Debian. It installs
-prerequisites and mise, clones this repo to `~/.dotfiles`, seeds the mise config
-and runs `mise bootstrap --yes`. This can install packages, change the login
-shell and apply macOS preferences.
+[`mise bootstrap --from`](https://mise.jdx.dev/bootstrap/from-repository.html)
+clones this repo to `~/.dotfiles`, links `~/.config/mise` to
+`home/.config/mise` in the checkout, and bootstraps the machine. This can
+install packages, change the login shell and apply macOS preferences. To use a
+branch, add `?ref=<branch>` to the URL.
 
-Flags:
+`--config-dir` needs `~/.config/mise` to be missing, empty or already that
+link. On a machine set up before this layout, move the old directory away
+first.
 
+```sh
+mise bootstrap --update   # pull ~/.dotfiles and bootstrap again
+mise dotfiles apply       # reapply links and merges only
 ```
---repo <url>      Use a different dotfiles repo.
---branch <branch> Check out a specific branch.
-```
 
-Environment:
+To try a fresh install of the pushed `main` branch in a throwaway container:
 
-```
-DOTFILES_SOURCE   If set to an existing directory, links it as the dotfiles
-                  root instead of cloning --repo. Useful for testing local
-                  uncommitted changes inside a VM or container.
+```sh
+docker run --rm -it ubuntu:24.04 bash -c 'apt-get update && apt-get install -y curl git sudo && curl -fsSL https://mise.run | sh && ~/.local/bin/mise bootstrap --yes --from https://github.com/AllySummers/dotfiles.git --from-dir ~/.dotfiles --config-dir home/.config/mise; exec bash'
 ```
 
 ## what's in here
@@ -110,8 +114,7 @@ home/.gitconfig                       -> ~/.gitconfig
 home/.config/zsh/                     -> ~/.config/zsh/  (symlink-each; keeps untracked secrets.zsh / local.zsh)
 home/.config/sheldon/plugins.toml     -> ~/.config/sheldon/plugins.toml
 home/.config/atuin/config.toml        -> ~/.config/atuin/config.toml
-home/.config/mise/config.toml         -> ~/.config/mise/config.toml  (self-managed symlink)
-home/.config/mise/config.<os>.toml    -> ~/.config/mise/config.<os>.toml
+home/.config/mise/                    <- ~/.config/mise  (one directory link, made by bootstrap)
 templates/editors/settings.jsonc (shared editor settings and portable mise path)
 templates/editors/vscode.json         (VS Code / Insiders update mode and theme)
 home/.vscode/extensions/cursor-dotfiles/ -> ~/.vscode/extensions/cursor-dotfiles
