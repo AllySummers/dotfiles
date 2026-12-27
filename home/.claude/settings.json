@@ -1,5 +1,12 @@
 {
+  "model": "opus",
   "effortLevel": "medium",
   "theme": "dark",
-  "switchModelsOnFlag": true
+  "switchModelsOnFlag": true,
+  "cleanupPeriodDays": 365,
+  "permissions": {
+    "defaultMode": "auto"
+  },
+  "autoUpdatesChannel": "latest",
+  "fastModePerSessionOptIn": true
 }
