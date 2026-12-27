@@ -161,6 +161,23 @@ sentry = { run = "sentry cli completion {shell}", shells = ["fish"] }
 sheldon = "sheldon completions --shell {shell}"
 tombi = "tombi completion {shell}"
 
+# Completion scripts shipped inside a tool's archive, with paths relative to the
+# executable's directory. `files` needs the mise release after 2026.12.19
+# (jdx/mise#17602). Older versions reject the whole config when they see it, so
+# upgrade every machine before uncommenting. The registry declares hyperfine's
+# files itself; its entry here is a fallback in case the backend alias above
+# bypasses that default. qsv ships no script and has no generator command.
+# [completions.hyperfine.files]
+# bash = "autocomplete/hyperfine.bash"
+# fish = "autocomplete/hyperfine.fish"
+# powershell = "autocomplete/_hyperfine.ps1"
+# zsh = "autocomplete/_hyperfine"
+#
+# [completions.killport.files]
+# bash = "completions/killport.bash"
+# fish = "completions/killport.fish"
+# zsh = "completions/_killport"
+
 [shell_alias]
 mi = "mise install "
 mr = "mise run "
