@@ -18,5 +18,77 @@ enabled = true
 # Daemon manages its own lifecycle; no need to run it separately.
 autostart = true
 
+[threads]
+enabled = true
+capture_tools = true
+
+[output]
+enabled = true
+max_disk_usage = "10GB"
+
+# Output capture needs this proxy; .zshrc starts it early to keep startup fast.
+[pty_proxy]
+enabled = true
+
+[security]
+# Context7 keys, and the untracked secrets file that env.zsh loads.
+redact_patterns = ["ctx7sk-[0-9a-f-]{36}"]
+sensitive_files = ["secrets.zsh"]
+
+[stats]
+# Setting these replaces Atuin's defaults, so each list starts with them:
+# https://docs.atuin.sh/latest/configuration/config/#stats
+common_prefix = [
+  "sudo",
+  "doas",
+  # mine
+  "mise exec --",
+  "mise x --",
+  "npx",
+  "pnpm dlx",
+  "pnpm exec",
+  "pnpx",
+  "yarn dlx",
+  "yarn exec",
+]
+common_subcommands = [
+  "apt",
+  "cargo",
+  "composer",
+  "dnf",
+  "docker",
+  "dotnet",
+  "git",
+  "go",
+  "ip",
+  "jj",
+  "kubectl",
+  "nix",
+  "nmcli",
+  "npm",
+  "pecl",
+  "pnpm",
+  "podman",
+  "port",
+  "systemctl",
+  "tmux",
+  "yarn",
+  # mine
+  "arbitre",
+  "ast-grep",
+  "cf",
+  "ctx7",
+  "gh",
+  "gt",
+  "hk",
+  "mise",
+  "mise run",
+  "mr",
+  "pitchfork",
+  "pf",
+  "wrangler",
+  "wt",
+]
+
 # Interactive search hides commands recorded by supported agent hooks by default.
 # Use `atuin search --author '$all-agent'` to search agent commands.

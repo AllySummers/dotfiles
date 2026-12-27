@@ -239,15 +239,22 @@ run = [
 ]
 
 [tasks."agent:atuin-setup"]
-description = "Set up Atuin agent hooks and MCP registrations"
+description = "Set up Atuin agent hooks, MCP registrations and mod"
 run = [
   { task = "agent:atuin-setup:hooks" },
   { task = "agent:atuin-setup:mcp" },
+  { task = "agent:atuin-setup:mod" },
 ]
 
 [tasks."agent:atuin-setup:mcp"]
 description = "Apply Atuin MCP registrations for agent clients"
 run = '''mise dotfiles apply "{{ env.HOME }}/.codex/config.toml" "{{ env.HOME }}/.claude.json" "{{ env.HOME }}/.copilot/mcp-config.json"{% if os() == "macos" %} "{{ env.HOME }}/Library/Application Support/Claude/claude_desktop_config.json"{% elif os() == "windows" %} "{{ env.HOME }}/AppData/Roaming/Claude/claude_desktop_config.json"{% endif %}'''
+
+# Rerun after upgrading Atuin to update the mod. The Atuin config enables thread
+# capture; run `atuin threads import` to import older conversations.
+[tasks."agent:atuin-setup:mod"]
+description = "Install or update the Atuin mod in Claude Code and Codex"
+run = "atuin setup --only --no-import --mods --agents claude-code,codex"
 
 [tasks."agent:atuin-mcp"]
 description = "Serve Atuin history tools over MCP stdio"
@@ -264,7 +271,7 @@ run = [
 ]
 
 [tasks."dotfiles:agent:setup"]
-description = "Set up global APM instructions, agent hooks, Atuin MCP, and Context7"
+description = "Set up global APM instructions, agent hooks, Atuin MCP and mod, and Context7"
 raw = true
 usage = '''
 flag "-f --force" help="Pass --force to dotfiles:apm:setup"
@@ -272,6 +279,6 @@ flag "-f --force" help="Pass --force to dotfiles:apm:setup"
 # Run Context7 after APM compile so its rules are added to the generated files.
 # VS Code's Copilot harness reads ~/.copilot like Copilot CLI, so --copilot covers
 # both; --vscode targets only the deprecated Local harness's profile files.
-run = ["mise run dotfiles:apm:setup{% if usage.force %} --force{% endif %}", { task = "dotfiles:agent:hooks" }, { task = "agent:atuin-setup:mcp" }, "ctx7 setup --claude --copilot --codex --mcp --yes"]
+run = ["mise run dotfiles:apm:setup{% if usage.force %} --force{% endif %}", { task = "dotfiles:agent:hooks" }, { task = "agent:atuin-setup:mcp" }, { task = "agent:atuin-setup:mod" }, "ctx7 setup --claude --copilot --codex --mcp --yes"]
 
 # See tasks/agent/ for the file tasks used by the agent setup above.

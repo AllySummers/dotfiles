@@ -44,16 +44,18 @@ DOTFILES_SOURCE   If set to an existing directory, links it as the dotfiles
 ## agent setup
 
 Bootstrap installs Atuin recording hooks for Claude Code, Codex and Copilot.
-The hooks record commands without enabling optional output or conversation
-capture. On macOS, setup also adds completion notifications for Claude Code
-and the Codex extension in VS Code.
+The hooks record the commands agents run. The shared Atuin config also saves
+command output and agent conversations. Output stays on the machine;
+conversations sync only after `atuin login`. On macOS, setup also adds
+completion notifications for Claude Code and the Codex extension in VS Code.
 
 ```sh
 mise run dotfiles:agent:hooks  # refresh recording hooks and notifications
 mise run agent:atuin-setup:mcp # apply Atuin MCP registrations
-mise run agent:atuin-setup     # both of the above
+mise run agent:atuin-setup:mod # install or update the Atuin mod (/atuin pane)
+mise run agent:atuin-setup     # all of the above
 mise run dotfiles:apm:setup    # install and compile shared instructions
-mise run dotfiles:agent:setup  # APM, hooks, Atuin MCP and Context7
+mise run dotfiles:agent:setup  # APM, hooks, Atuin MCP and mod, and Context7
 ```
 
 Atuin MCP is configured for Codex, Claude Code and Copilot, plus Claude Desktop

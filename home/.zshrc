@@ -1,5 +1,11 @@
 [[ -o interactive ]] || return 0
 
+eval "$(mise activate zsh)"
+
+# Atuin's output capture proxy re-execs this shell, so start it before the slow
+# setup below.
+command -v atuin >/dev/null 2>&1 && eval "$(atuin pty-proxy init zsh)"
+
 mkdir -p "$ZSH_CACHE_DIR/completions" "$ZSH_STATE_DIR"
 
 autoload -Uz colors add-zsh-hook compinit bashcompinit
@@ -27,7 +33,7 @@ fi
 compinit -d "$ZSH_COMPDUMP_FILE"
 bashcompinit -d "$BASH_COMPDUMP_FILE"
 
-eval "$(mise exec -- sheldon source)"
+eval "$(sheldon source)"
 
 # fast-syntax-highlighting (loaded via zsh-defer) overrides the bracketed-paste
 # widget that OMZ sets up, breaking instant paste. Re-queue it last so it wins
@@ -39,8 +45,6 @@ compinit -d "$ZSH_COMPDUMP_FILE"
 
 source "$ZSH_CONFIG_DIR/aliases.zsh"
 [[ -r "$ZSH_CONFIG_DIR/local.zsh" ]] && source "$ZSH_CONFIG_DIR/local.zsh"
-
-eval "$(mise activate zsh)"
 
 # Tab completion for any executable with a `#!/usr/bin/env -S usage bash` shebang.
 # Needs `usage` on PATH (provided by mise) and must run after compinit.
