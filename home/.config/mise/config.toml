@@ -97,6 +97,9 @@ yq = "latest"
 fx = "latest"
 ast-grep = "0.51.4"
 glow = "latest"
+hyperfine = "latest"
+killport = "2.0.3"
+qsv = "30.0.0"
 
 # dev tools
 gh = "latest"
@@ -108,19 +111,6 @@ entire = "0.14.1"
 arbitre = "latest"
 "github:github/copilot-cli" = "latest"
 worktrunk = "latest"
-
-[tools.hyperfine]
-version = "latest"
-postinstall.run = "mise run --skip-tools --no-deps dotfiles:completions:bundled"
-postinstall.when = "install"
-
-[tools.killport]
-version = "2.0.3"
-postinstall = { run = "mise run --skip-tools --no-deps dotfiles:completions:bundled", when = "install" }
-
-[tools.qsv]
-version = "30.0.0"
-postinstall = { run = "mise run --skip-tools --no-deps dotfiles:completions:qsv", when = "install" }
 
 [tools."npm:ctx7"]
 version = "0.13.8"
@@ -190,40 +180,6 @@ depends = [{ tag = "bootstrap" }]
 tags = ["bootstrap"]
 description = "Install Atuin hooks for Claude Code, Codex, and Copilot"
 run = [{ task = "agent:atuin-setup:hooks" }]
-
-[tasks."dotfiles:completions:bundled"]
-description = "Install a bundled zsh completion from the tool's archive"
-hide = true
-run_windows = []
-run = '''
-site="${XDG_DATA_HOME:-$HOME/.local/share}/zsh/site-functions"
-mkdir -p "$site" &&
-  find "${MISE_TOOL_INSTALL_PATH:?}/." -type f -name "_${MISE_TOOL_NAME:?}" -exec install -C -m 0644 {} "$site" \;
-'''
-
-[tasks."dotfiles:completions:qsv"]
-description = "Install zsh completion for the QSV version provided by the install hook"
-hide = true
-run_windows = []
-run = '''
-set -eu
-version=${MISE_TOOL_VERSION:?}
-site="${XDG_DATA_HOME:-$HOME/.local/share}/zsh/site-functions"
-mkdir -p "$site"
-temporary=$(mktemp "$site/._qsv.XXXXXXXX")
-trap 'rm -f -- "$temporary"' EXIT
-
-url="https://raw.githubusercontent.com/dathere/qsv/$version/contrib/completions/examples/qsv.zsh"
-if ! curl --fail --silent --show-error --location --proto-redir '=https' --max-time 30 --output "$temporary" "$url" ||
-   ! test -s "$temporary" || ! zsh -fn "$temporary"; then
-  printf 'qsv %s completion could not be downloaded or parsed\n' "$version" >&2
-  exit 0
-fi
-if ! cmp -s "$temporary" "$site/_qsv"; then
-  chmod 0644 "$temporary"
-  mv -f -- "$temporary" "$site/_qsv"
-fi
-'''
 
 [tasks."dotfiles:apm:setup"]
 description = "Copy APM config and install and compile global agent instructions"

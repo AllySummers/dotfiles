@@ -90,14 +90,6 @@ If you want completion for a mise task that forwards arguments with
 makes a version-aware loader available on the exported `FPATH` to the
 separate zsh process Usage starts for delegation.
 
-The install hooks for Hyperfine, Killport and QSV put their zsh completions in
-`$XDG_DATA_HOME/zsh/site-functions` on macOS and Linux. To populate them for
-tools you already have, run `mise install hyperfine killport qsv` from your home
-directory and open a new terminal. Hyperfine and Killport ship their scripts
-with the binaries. For QSV, the hook supplies the installed version to a mise
-task that fetches the script from the matching upstream tag.
-
-
 ## how it works
 
 `mise bootstrap` does everything in order:
