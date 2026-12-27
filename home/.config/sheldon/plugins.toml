@@ -26,10 +26,6 @@ use = [
 github = "ohmyzsh/ohmyzsh"
 dir = "plugins/colored-man-pages"
 
-[plugins.omz-command-not-found]
-github = "ohmyzsh/ohmyzsh"
-dir = "plugins/command-not-found"
-
 [plugins.omz-copyfile]
 github = "ohmyzsh/ohmyzsh"
 dir = "plugins/copyfile"
@@ -46,28 +42,26 @@ profiles = ["docker", "macos-docker"]
 [plugins.omz-docker-compose]
 github = "ohmyzsh/ohmyzsh"
 dir = "plugins/docker-compose"
+# fpath makes the plugin's _docker-compose completion available to compinit.
+apply = ["fpath", "source"]
 profiles = ["docker", "macos-docker"]
-
-[plugins.omz-extract]
-github = "ohmyzsh/ohmyzsh"
-dir = "plugins/extract"
 
 [plugins.omz-git]
 github = "ohmyzsh/ohmyzsh"
 dir = "plugins/git"
 
-[plugins.omz-gitignore]
-github = "ohmyzsh/ohmyzsh"
-dir = "plugins/gitignore"
+# Remove what calls git_current_branch: it is defined in oh-my-zsh's
+# lib/git.zsh, which is not loaded. ggpnp calls two of the removed functions.
+[plugins.omz-git.hooks]
+post = """
+unalias ${(k)aliases[(R)*git_current_branch*]}
+unfunction ${(k)functions[(R)*git_current_branch*]} ggpnp
+"""
 
 [plugins.omz-macos]
 github = "ohmyzsh/ohmyzsh"
 dir = "plugins/macos"
 profiles = ["macos", "macos-docker"]
-
-[plugins.omz-man]
-github = "ohmyzsh/ohmyzsh"
-dir = "plugins/man"
 
 [plugins.omz-urltools]
 github = "ohmyzsh/ohmyzsh"
@@ -83,10 +77,6 @@ apply = ["defer"]
 [plugins.fast-syntax-highlighting]
 github = "z-shell/F-Sy-H"
 apply = ["defer"]
-
-[plugins.zsh-brew-services]
-github = "vasyharan/zsh-brew-services"
-profiles = ["macos", "macos-docker"]
 
 [plugins.mac-zsh-completions]
 github = "scriptingosx/mac-zsh-completions"

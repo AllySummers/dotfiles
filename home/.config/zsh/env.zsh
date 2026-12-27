@@ -60,6 +60,8 @@ path=(
 
 fpath=(
   "$XDG_DATA_HOME/zsh/site-functions"
+  # oh-my-zsh's docker plugin writes its generated _docker here.
+  "$ZSH_CACHE_DIR/completions"
   "$ZSH_CONFIG_DIR/completions"
   "$homebrew_prefix/share/zsh/site-functions"
   "$homebrew_prefix/share/zsh/functions"
