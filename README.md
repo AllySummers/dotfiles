@@ -53,27 +53,22 @@ conversations sync only after `atuin login`. On macOS, setup also adds a
 completion notification for the Codex extension in VS Code.
 
 ```sh
-mise run dotfiles:agent:hooks  # refresh recording hooks and the Codex notification
-mise run agent:atuin-setup:mcp # apply Atuin MCP registrations
-mise run agent:atuin-setup:mod # install or update the Atuin mod (/atuin pane)
-mise run agent:atuin-setup     # all of the above
-mise run dotfiles:apm:setup    # install and compile shared instructions
-mise run dotfiles:agent:setup  # APM, hooks, Atuin MCP and mod, and Context7
+mise run agent:setup          # shared instructions (APM), hooks, Atuin MCP and mod, Context7
+mise run agent:setup --force  # also replace the global Copilot and Codex AGENTS.md files
+mise run agent:hooks          # only the recording hooks and the Codex notification
 ```
 
 Atuin MCP is configured for Codex, Claude Code and Copilot, plus Claude Desktop
-on macOS and Windows. Context7 may open a browser for authentication. The
-`--force` option on `dotfiles:agent:setup` forwards to APM setup, which replaces
-the global Copilot and Codex `AGENTS.md` files. Restart agents after setup.
+on macOS and Windows. Context7 may open a browser for authentication. Restart
+agents after setup, and rerun `agent:setup` after upgrading Atuin to update its
+mod.
 Review new Codex hooks in Settings → Hooks or with `/hooks`.
 
 The [shared disclosure instruction](home/.apm/instructions/ai-disclosure.instructions.md)
 uses a short footer for text posted on my behalf. It follows each project's
 requirements when they differ.
 
-To refresh an existing setup, run `mise run dotfiles:agent:hooks` and
-`mise run dotfiles:apm:setup`. The macOS notification setup skips a symlinked
-hooks file.
+The macOS notification setup skips a symlinked hooks file.
 
 ## zsh completions
 

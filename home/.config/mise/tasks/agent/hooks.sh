@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 #MISE description="Install Atuin recording hooks and the Codex notification on macOS"
+#MISE tags=["bootstrap"]
 #MISE raw=true
 
 set -euo pipefail
