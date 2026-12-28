@@ -167,6 +167,7 @@ code-review.source = "path:~/.dotfiles/agents/skills/code-review"
 triage-review-findings.source = "path:~/.dotfiles/agents/skills/triage-review-findings"
 
 [completions]
+apm = { run = "apm", env = { _APM_COMPLETE = "{shell}_source" }, shells = ["bash", "zsh", "fish"] }
 arbitre = "arbitre --completion {shell}"
 betterleaks = "betterleaks completion {shell}"
 blacksmith = "blacksmith completion {shell}"
@@ -175,17 +176,27 @@ caddy = "caddy completion {shell}"
 codex = "codex completion {shell}"
 copilot = { run = "copilot completion {shell}", shells = ["bash", "zsh", "fish"] }
 entire = "entire completion {shell}"
+git-spice = { run = "git-spice shell completion {shell}", shells = ["bash", "fish"] }
+git-town = "git-town completions {shell}"
 gt = { run = "gt completion", shells = ["zsh"] }
 jactionlint = "jactionlint --completion {shell}"
+mermerd = "mermerd completion {shell}"
 neon = { run = "neon completion", shells = ["zsh"] }
 neonctl = { run = "neonctl completion", shells = ["zsh"] }
 node = { run = "node --completion-bash", shells = ["bash"] }
+npm = { run = "npm completion", shells = ["bash"] }
+ocr = "ocr completion {shell}"
 op = "op completion {shell}"
+pip = { run = "pip completion --{shell}", shells = ["bash", "fish"] }
+pip3 = { run = "pip3 completion --{shell}", shells = ["bash", "fish"] }
 pkl = { run = "pkl shell-completion {shell}", shells = ["bash", "fish"] }
+pn = { run = "pnpm completion {shell}", shells = ["bash", "zsh", "fish"] }
+pnpm = { run = "pnpm completion pwsh", shells = ["powershell"] }
 rustup = "rustup completions {shell}"
-sentry = { run = "sentry cli completion {shell}", shells = ["fish"] }
+sentry = { run = "sentry cli completion {shell}", shells = ["bash", "zsh", "fish"] }
 sheldon = "sheldon completions --shell {shell}"
 tombi = "tombi completion {shell}"
+vacuum = "vacuum completion {shell}"
 
 [completions.killport.files]
 bash = "completions/killport.bash"
