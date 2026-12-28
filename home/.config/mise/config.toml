@@ -1,5 +1,4 @@
-# [completions] for tools from any backend needs 2026.12.9.
-min_version = "2026.12.9"
+min_version = "2026.12.21"
 
 [settings]
 experimental = true
@@ -168,6 +167,7 @@ code-review.source = "path:~/.dotfiles/agents/skills/code-review"
 triage-review-findings.source = "path:~/.dotfiles/agents/skills/triage-review-findings"
 
 [completions]
+arbitre = "arbitre --completion {shell}"
 betterleaks = "betterleaks completion {shell}"
 blacksmith = "blacksmith completion {shell}"
 bun = { run = "bun completions", shells = ["zsh"] }
@@ -187,22 +187,10 @@ sentry = { run = "sentry cli completion {shell}", shells = ["fish"] }
 sheldon = "sheldon completions --shell {shell}"
 tombi = "tombi completion {shell}"
 
-# Completion scripts shipped inside a tool's archive, with paths relative to the
-# executable's directory. `files` needs the mise release after 2026.12.19
-# (jdx/mise#17602). Older versions reject the whole config when they see it, so
-# upgrade every machine before uncommenting. The registry declares hyperfine's
-# files itself; its entry here is a fallback in case the backend alias above
-# bypasses that default. qsv ships no script and has no generator command.
-# [completions.hyperfine.files]
-# bash = "autocomplete/hyperfine.bash"
-# fish = "autocomplete/hyperfine.fish"
-# powershell = "autocomplete/_hyperfine.ps1"
-# zsh = "autocomplete/_hyperfine"
-#
-# [completions.killport.files]
-# bash = "completions/killport.bash"
-# fish = "completions/killport.fish"
-# zsh = "completions/_killport"
+[completions.killport.files]
+bash = "completions/killport.bash"
+fish = "completions/killport.fish"
+zsh = "completions/_killport"
 
 [shell_alias]
 mi = "mise install "

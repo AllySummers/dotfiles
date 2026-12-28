@@ -6,7 +6,7 @@ My personal dotfiles, managed with [mise](https://mise.jdx.dev) `[dotfiles]`.
 
 ## quick start
 
-Needs `curl` and mise 2026.12.9 or later.
+Needs `curl` and mise 2026.12.20 or later.
 
 ```sh
 curl -fsSL https://mise.run | sh
@@ -76,7 +76,7 @@ The macOS notification setup skips a symlinked hooks file.
 
 ## zsh completions
 
-With mise 2026.12.9 or later, run this once after bootstrap and open a new terminal.
+Run this once after bootstrap and open a new terminal.
 
 ```sh
 mise completion zsh --install
