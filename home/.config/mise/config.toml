@@ -101,7 +101,7 @@ uv = "latest"
 delta = "latest"
 ripgrep = "latest"
 bat = "latest"
-fzf = "0.76.0"
+fzf = "0.77.0"
 hk = "latest"
 fd = "latest"
 aube = "latest"
@@ -111,7 +111,7 @@ fx = "latest"
 ast-grep = "0.51.4"
 glow = "latest"
 hyperfine = "latest"
-killport = "2.0.3"
+killport = "2.1.0"
 qsv = "30.0.0"
 
 # dev tools
@@ -125,7 +125,7 @@ arbitre = "latest"
 worktrunk = "latest"
 
 [tools."npm:ctx7"]
-version = "0.13.8"
+version = "0.13.9"
 lazy = true
 lazy_bins = ["ctx7"]
 
