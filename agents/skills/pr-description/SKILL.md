@@ -1,7 +1,6 @@
 ---
 name: pr-description
 description: Draft or revise PR titles and descriptions for human reviewers. Explain the problem, the decisions behind the change, and what the available evidence shows.
-disable-model-invocation: true
 ---
 
 # Write a PR for the person reviewing it
