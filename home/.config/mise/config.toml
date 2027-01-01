@@ -124,7 +124,7 @@ arbitre = "latest"
 worktrunk = "latest"
 
 [tools."npm:ctx7"]
-version = "0.13.9"
+version = "0.13.10"
 lazy = true
 lazy_bins = ["ctx7"]
 
@@ -165,6 +165,10 @@ simplify-code.source = "path:~/.dotfiles/agents/skills/simplify-code"
 simplify-tests.source = "path:~/.dotfiles/agents/skills/simplify-tests"
 code-review.source = "path:~/.dotfiles/agents/skills/code-review"
 triage-review-findings.source = "path:~/.dotfiles/agents/skills/triage-review-findings"
+
+[skills.orchestrate-claude]
+source = "path:~/.dotfiles/agents/skills/orchestrate-claude"
+dirs = [".agents/skills"]
 
 [completions]
 apm = { run = "apm", env = { _APM_COMPLETE = "{shell}_source" }, shells = ["bash", "zsh", "fish"] }
