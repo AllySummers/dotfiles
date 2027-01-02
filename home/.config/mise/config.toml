@@ -42,7 +42,6 @@ agent_paths_os = ""  # set in config.macos.toml and config.windows.toml
 "~/.zshenv" = { mode = "symlink" }
 "~/.zprofile" = { mode = "symlink" }
 "~/.zshrc" = { mode = "symlink" }
-"~/.gitconfig" = { mode = "symlink" }
 # manifest = "git" deploys only files tracked in Git's index (git add new files first).
 "~/.config/zsh" = { mode = "symlink-each", manifest = "git" }
 "~/.config/sheldon/plugins.toml" = { mode = "symlink" }
@@ -131,17 +130,14 @@ lazy_bins = ["ctx7"]
 [tools.codex]
 version = "latest"
 lazy = true
-lazy_bins = ["codex"]
 
 [tools.claude]
 version = "latest"
 lazy = true
-lazy_bins = ["claude"]
 
 [tools.graphite]
 version = "latest"
 lazy = true
-lazy_bins = ["gt"]
 
 [tools.fnox]
 version = "latest"

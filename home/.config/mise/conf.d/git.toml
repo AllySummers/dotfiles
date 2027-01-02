@@ -1,0 +1,33 @@
+# Shared Git settings; machine-specific credentials and signing keys stay local.
+[bootstrap.settings.git]
+init.defaultBranch = "main"
+push.autoSetupRemote = true
+gpg.format = "ssh"
+core.pager = "delta"
+interactive.diffFilter = "delta --color-only"
+diff.colorMoved = "default"
+fetch.prune = true
+commit.gpgsign = true
+tag.gpgSign = true
+include.path = "~/.gitconfig.local"
+
+[bootstrap.settings.git.alias]
+co = "checkout"
+
+[bootstrap.settings.git.user]
+name = "Ally Summers"
+email = "git@ay.ms"
+
+[bootstrap.settings.git.merge]
+renameLimit = 999999
+conflictStyle = "zdiff3"
+
+[bootstrap.settings.git.delta]
+navigate = true
+line-numbers = true
+side-by-side = true
+
+[bootstrap.settings.git.credential]
+"https://github.com".helper = ["", "!gh auth git-credential"]
+"https://gist.github.com".helper = ["", "!gh auth git-credential"]
+"https://dev.azure.com".useHttpPath = true

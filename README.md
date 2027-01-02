@@ -40,7 +40,7 @@ docker run --rm -it ubuntu:24.04 bash -c 'apt-get update && apt-get install -y c
 - **mise** — tool versions for Node.js, Python, Deno, and a bunch of CLI utilities
 - **sheldon** — zsh plugin manager
 - **atuin** — shell history
-- **git** — base gitconfig with machine-local overrides via include
+- **git** — shared settings managed by mise, with machine-local overrides via include
 - **VS Code / VS Code Insiders** — shared JSONC settings and editor-specific keys, merged per platform
 - **AI agents** — Atuin command history, notifications on macOS, shared skills and instructions
 
@@ -98,7 +98,7 @@ separate zsh process Usage starts for delegation.
 
 1. **`[bootstrap.packages]`** — installs apt/pacman/dnf packages (Linux) or brew formulae and casks (macOS)
 2. **`[dotfiles]` apply** — creates symlinks and merges editor settings
-3. **`[bootstrap.settings.macos.defaults]`** — writes macOS system preferences
+3. **`[bootstrap.settings]`** — writes Git settings and macOS system preferences
 4. **`[bootstrap.user]`** — sets the login shell to zsh
 5. **`mise install [tools]`** — installs the configured tools from the global config and links agent skills
 6. **`[tasks.bootstrap]`** — installs atuin agent hooks and applies custom app icons on macOS
@@ -109,7 +109,6 @@ separate zsh process Usage starts for delegation.
 home/.zshenv                          -> ~/.zshenv
 home/.zprofile                        -> ~/.zprofile
 home/.zshrc                           -> ~/.zshrc
-home/.gitconfig                       -> ~/.gitconfig
 home/.config/zsh/                     -> ~/.config/zsh/  (symlink-each; keeps untracked secrets.zsh / local.zsh)
 home/.config/sheldon/plugins.toml     -> ~/.config/sheldon/plugins.toml
 home/.config/atuin/config.toml        -> ~/.config/atuin/config.toml
@@ -196,7 +195,7 @@ On macOS, formulae and applications are declared under `[bootstrap.packages]` in
 ```
 ~/.config/zsh/secrets.zsh   # secrets, API keys
 ~/.config/zsh/local.zsh     # machine-specific aliases / PATH additions
-~/.gitconfig.local          # per-machine git identity / signing key
+~/.gitconfig.local          # per-machine git identity, signing key / credential helpers
 ```
 
 ## license
