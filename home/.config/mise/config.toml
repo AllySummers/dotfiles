@@ -3,7 +3,7 @@
 # entry can't limit to an OS itself (tools and packages take `os`, whole-file
 # dotfiles take `variants`), such as file edits whose paths differ by OS.
 # conf.d loads first, so a key set here would override the same key there.
-min_version = "2026.12.21"
+min_version = "2027.1.1"
 
 [settings]
 experimental = true

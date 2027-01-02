@@ -142,7 +142,7 @@
   "json.schemaDownload.enable": true,
   "markdown.preview.doubleClickToSwitchToEditor": false,
   "merge-conflict.autoNavigateNextConflict.enabled": false,
-  "mise.binPath": "{{ mise_bin | replace(from='\\', to='/') }}",
+  "mise.autoDetectMiseBinPath": true,
   "mise.configureExtensionsAutomatically": false,
   "peacock.affectActivityBar": false,
   "peacock.affectSashHover": false,
@@ -207,7 +207,7 @@
   },
   "terminal.integrated.env.windows": {},
   "terminal.integrated.fontSize": 12,
-  // temporarily off until VS Code fixes their shit
+  // temporarily off because of this bug in xterm https://github.com/xtermjs/xterm.js/issues/6015
   "terminal.integrated.gpuAcceleration": "off",
   "terminal.integrated.initialHint": false,
   "terminal.integrated.macOptionIsMeta": true,
