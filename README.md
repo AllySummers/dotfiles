@@ -6,18 +6,21 @@ My personal dotfiles, managed with [mise](https://mise.jdx.dev) `[dotfiles]`.
 
 ## quick start
 
-Needs `curl` and mise 2026.12.20 or later.
+Run this in a terminal with `curl`. This setup requires mise 2027.1.1 or later.
 
 ```sh
-curl -fsSL https://mise.run | sh
-~/.local/bin/mise bootstrap --yes --from https://github.com/AllySummers/dotfiles.git --from-dir ~/.dotfiles --config-dir home/.config/mise
+curl -fsSL https://mise.run | sh -s -- bootstrap \
+  --from AllySummers/dotfiles --from-dir "$HOME/.dotfiles" \
+  --config-dir home/.config/mise --review
 ```
 
-[`mise bootstrap --from`](https://mise.jdx.dev/bootstrap/from-repository.html)
-clones this repo to `~/.dotfiles`, links `~/.config/mise` to
-`home/.config/mise` in the checkout, and bootstraps the machine. This can
+The installer passes the arguments to
+[`mise bootstrap --from`](https://mise.jdx.dev/bootstrap/from-repository.html).
+Bootstrap clones this repo to `~/.dotfiles` and links `~/.config/mise` to
+`home/.config/mise` in the checkout. Review the source commit before loading its
+config and review the planned changes before applying them. Bootstrap can
 install packages, change the login shell and apply macOS preferences. To use a
-branch, add `?ref=<branch>` to the URL.
+branch, append `@<branch>` to `AllySummers/dotfiles`.
 
 `--config-dir` needs `~/.config/mise` to be missing, empty or already that
 link. On a machine set up before this layout, move the old directory away
@@ -28,10 +31,16 @@ mise bootstrap --update   # pull ~/.dotfiles and bootstrap again
 mise dotfiles apply       # reapply links and merges only
 ```
 
-To try a fresh install of the pushed `main` branch in a throwaway container:
+To try a fresh install of the pushed `main` branch in a throwaway container, run:
 
 ```sh
-docker run --rm -it ubuntu:24.04 bash -c 'apt-get update && apt-get install -y curl git sudo && curl -fsSL https://mise.run | sh && ~/.local/bin/mise bootstrap --yes --from https://github.com/AllySummers/dotfiles.git --from-dir ~/.dotfiles --config-dir home/.config/mise; exec bash'
+docker run --rm -it ubuntu:24.04 bash -o pipefail -c '
+  apt-get update && apt-get install -y curl git sudo &&
+  curl -fsSL https://mise.run | sh -s -- bootstrap \
+    --from AllySummers/dotfiles@main --from-dir "$HOME/.dotfiles" \
+    --config-dir home/.config/mise --yes &&
+  exec bash
+'
 ```
 
 ## what's in here
@@ -75,16 +84,11 @@ The macOS notification setup skips a symlinked hooks file.
 
 ## zsh completions
 
-Run this once after bootstrap and open a new terminal.
-
-```sh
-mise completion zsh --install
-```
-
-This installs completion for the `mise` command. [mise activation](https://mise.jdx.dev/dev-tools/packslip-resources.html#declared-completions)
-loads tool completions on demand, including when you type `wt` directly. Use
-the global `[completions]` table for commands missing from Packslip and the
-mise registry.
+Open a new terminal after bootstrap. With experimental features enabled in
+the global config, `mise activate zsh` registers completion for `mise` itself
+and [loads tool completions on demand](https://mise.jdx.dev/dev-tools/packslip-resources.html#declared-completions),
+including when you type `wt` directly. Use the global `[completions]` table
+for commands missing from Packslip and the mise registry.
 
 If you want completion for a mise task that forwards arguments with
 `delegate="wt"`, run `mise completion zsh --tool wt --install` once. This
