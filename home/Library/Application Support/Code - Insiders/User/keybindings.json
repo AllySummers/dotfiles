@@ -59,32 +59,6 @@
     "command": "bigtext.bigtext"
   },
   {
-    "key": "alt+left",
-    "command": "-cursorWordLeft",
-    "when": "terminalFocus"
-  },
-  {
-    "key": "alt+right",
-    "command": "-cursorWordRight",
-    "when": "terminalFocus"
-  },
-  {
-    "key": "alt+left",
-    "command": "workbench.action.terminal.sendSequence",
-    "args": {
-      "text": "\u001bb"
-    },
-    "when": "terminalFocus"
-  },
-  {
-    "key": "alt+right",
-    "command": "workbench.action.terminal.sendSequence",
-    "args": {
-      "text": "\u001bf"
-    },
-    "when": "terminalFocus"
-  },
-  {
     "key": "ctrl+tab",
     "command": "-workbench.action.quickOpenPreviousRecentlyUsedEditorInGroup",
     "when": "!activeEditorGroupEmpty"

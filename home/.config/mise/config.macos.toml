@@ -288,4 +288,5 @@ killall Dock
 "~/Library/Application Support/Code - Insiders/User/settings.json/editor" = { source = "~/.dotfiles/templates/editors/vscode.json", merge = true, format = "jsonc" }
 "~/Library/Application Support/Code - Insiders/User/settings.json/terminal-env" = { source = "~/.dotfiles/templates/editors/vscode-insiders-env.json", merge = true, format = "jsonc" }
 
+"~/Library/Application Support/Code/User/keybindings.json" = { source = "~/.dotfiles/home/Library/Application Support/Code - Insiders/User/keybindings.json", mode = "symlink" }
 "~/Library/Application Support/Code - Insiders/User/keybindings.json" = { mode = "symlink" }

@@ -35,6 +35,10 @@ bashcompinit -d "$BASH_COMPDUMP_FILE"
 
 eval "$(sheldon source)"
 
+# Option-arrow word movement in terminals that send modified arrow keys.
+bindkey -M emacs $'\e[1;3D' backward-word
+bindkey -M emacs $'\e[1;3C' forward-word
+
 # fast-syntax-highlighting (loaded via zsh-defer) overrides the bracketed-paste
 # widget that OMZ sets up, breaking instant paste. Re-queue it last so it wins
 # after all deferred plugins have loaded.
