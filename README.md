@@ -176,7 +176,8 @@ a macOS-only mise tool, installed through its npm backend. Its verified upstream
 package has a scoped allowance for mise's low-download check.
 
 ```sh
-mise run icons   # apply the icons, or reapply after an app update
+mise run icons           # apply the icons if an app or icon changed since the last run
+mise run icons --force   # apply them anyway
 ```
 
 Git stores the source `.icns` assets; the task applies macOS custom-icon

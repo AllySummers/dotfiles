@@ -243,11 +243,21 @@ indexing = true
 # To rebuild the Spotlight index, run `sudo mdutil -E /` once by hand: as a
 # hook it would rebuild the index on every bootstrap.
 
-# Finder custom icons are separate from the apps' bundled resources.
-# Reapply after app updates if the updater removes the custom icon.
+# Finder custom icons are separate from the apps' bundled resources, and an app
+# update that replaces the bundle removes them. The task runs only when an
+# app's Info.plist or an icon file has changed since its last run, so bootstrap
+# reapplies the icons after an update and otherwise skips this and the Dock
+# restart. `mise run icons --force` applies them anyway.
 [tasks.icons]
 description = "Apply custom icons to VS Code, Insiders and Kitty, then restart the Dock"
 tags = ["bootstrap"]
+sources = [  # `~` is not expanded here; use {{ env.HOME }}
+  "/Applications/Visual Studio Code.app/Contents/Info.plist",
+  "/Applications/Visual Studio Code - Insiders.app/Contents/Info.plist",
+  "/Applications/kitty.app/Contents/Info.plist",
+  "{{ env.HOME }}/.dotfiles/assets/vscode-icons/*.icns",
+  "{{ env.HOME }}/.dotfiles/assets/kitty-icon/*.icns",
+]
 # `mise tasks validate` flags the POSIX ${…:?} below in a task with no Windows
 # form. This file only loads on macOS; an empty run_windows skips Windows.
 run_windows = []
