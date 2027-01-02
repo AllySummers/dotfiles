@@ -14,5 +14,5 @@ source "$ZSH_CONFIG_DIR/env.zsh"
 # Scripts get mise's tools and [env], but not the aliases, completions and
 # hooks meant for an interactive shell.
 if ! [[ -o interactive ]] && command -v mise >/dev/null 2>&1; then
-  eval "$(mise hook-env -s zsh --env-only)"
+  eval "$(mise hook-env -s zsh)"
 fi
