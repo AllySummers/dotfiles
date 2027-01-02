@@ -1,0 +1,5 @@
+# `mise bootstrap` runs this last. It runs every task tagged bootstrap:
+# agent:hooks (agent/hooks.sh) and, on macOS, icons (config.macos.toml).
+[bootstrap]
+description = "Post-bootstrap machine setup"
+depends = [{ tag = "bootstrap" }]

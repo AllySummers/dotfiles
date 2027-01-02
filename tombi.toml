@@ -6,11 +6,12 @@ include = [
   "**/mise.*.toml",
   "home/.config/mise/config.toml",
   "home/.config/mise/config.*.toml",
+  "home/.config/mise/conf.d/*.toml",
 ]
 
 [[schemas]]
 path = "https://raw.githubusercontent.com/jdx/mise/refs/tags/v2026.12.23/schema/mise-task.json"
-include = ["mise-tasks/**/*.toml"]
+include = ["mise-tasks/**/*.toml", "home/.config/mise/tasks/**/*.toml"]
 
 [[schemas]]
 path = "https://raw.githubusercontent.com/jdx/mise/refs/tags/v2026.12.23/schema/mise-settings.json"

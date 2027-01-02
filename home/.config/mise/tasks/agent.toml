@@ -1,0 +1,27 @@
+# The agent:* tasks. agent/ holds the file tasks agent:hooks and agent:codex-notify.
+
+# Rerun after upgrading Atuin to update its mod. The Atuin config enables thread
+# capture; run `atuin threads import` to import older conversations.
+["agent:setup"]
+description = "Link agent skills and instructions, and set up Atuin hooks, MCP and mod, and Context7"
+raw = true
+# Where the agents keep their config; the task applies every dotfile under these.
+vars.agent_paths = "~/.claude ~/.claude.json ~/.codex ~/.copilot"
+run = [
+  "mise skills sync --global",
+  "mise dotfiles apply {{ vars.agent_paths }}",
+  { task = "agent:hooks" },
+  # The Atuin mod (/atuin pane) in Claude Code and Codex.
+  "atuin setup --only --no-import --mods --agents claude-code,codex",
+  # VS Code's Copilot harness reads ~/.copilot like Copilot CLI, so --copilot covers
+  # both; --vscode targets only the deprecated Local harness's profile files.
+  "ctx7 setup --claude --copilot --codex --mcp --yes",
+]
+
+# The MCP registrations in templates/agents and home/.codex/config.toml run this.
+["agent:atuin-mcp"]
+description = "Serve Atuin history tools over MCP stdio"
+raw = true
+quiet = true
+run = "exec atuin mcp"
+run_windows = "atuin mcp"

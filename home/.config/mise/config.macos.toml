@@ -1,60 +1,9 @@
 # Loaded by mise on macOS only (requires auto_env = true in ~/.config/mise/miserc.toml).
+# Holds only what `os = [...]` can't express: macOS settings, the icons task,
+# and file edits whose paths differ by OS. Homebrew packages are in
+# conf.d/bootstrap.toml, and macOS-only tools in conf.d/tools.toml.
 
-[vars]
-agent_paths_os = '"~/Library/Application Support/Claude"'
-
-[tools]
-# The upstream-verified CLI falls below npm's download-count threshold.
-"npm:fileicon" = { version = "0.3.5", allow_low_downloads = true }
-
-# ── Bootstrap: macOS packages ─────────────────────────────────────────────────
-# Standalone CLI tools live in config.toml; native packages and apps live here.
-# Existing Homebrew-installed casks still use Homebrew or their own updater.
-[bootstrap.packages]
-# Homebrew formulae
-# "brew:bash" = "latest"
-# "brew:coreutils" = "latest"
-# "brew:diffutils" = "latest"
-# "brew:findutils" = "latest"
-# "brew:gawk" = "latest"
-# "brew:gnu-sed" = "latest"
-# "brew:gnu-tar" = "latest"
-# "brew:gnupg" = "latest"
-# "brew:gpatch" = "latest"
-# "brew:grep" = "latest"
-# "brew:gzip" = "latest"
-# "brew:iperf3" = "latest"
-# "brew:less" = "latest"
-# "brew:make" = "latest"
-# "brew:nano" = "latest"
-# "brew:wget" = "latest"
-# "brew:zip" = "latest"
-# "brew:zsh" = "latest"
-# "brew:git" = "latest"
-# "brew:ffmpeg-full" = "latest"
-# "brew:pkgconf" = "latest"
-
-# # Applications
-# "brew-cask:docker-desktop" = "latest"
-# "brew-cask:firefox" = "latest"
-# "brew-cask:git-credential-manager" = "latest"
-# "brew-cask:visual-studio-code" = "latest"
-# "brew-cask:visual-studio-code@insiders" = "latest"
-# "brew-cask:betterdisplay" = "latest"
-# "brew-cask:1password@beta" = "latest"
-# "brew-cask:alt-tab" = "latest"
-# "brew-cask:bettertouchtool" = "latest"
-# "brew-cask:chatgpt" = "latest"
-# "brew-cask:discord" = "latest"
-# "brew-cask:google-chrome" = "latest"
-# "brew-cask:google-chrome@canary" = "latest"
-# "brew-cask:kitty" = "latest"
-# # Not currently installed; enable only if LastPass is needed again.
-# # "brew-cask:lastpass" = "latest"
-# "brew-cask:linearmouse" = "latest"
-# "brew-cask:shottr" = "latest"
-# "brew-cask:spotify" = "latest"
-
+# ── Bootstrap: login items ────────────────────────────────────────────────────
 [bootstrap.settings.macos.login_items]
 exclusive = true
 apps = ["/Applications/BetterDisplay.app", "/Applications/BetterTouchTool.app", "/Applications/LinearMouse.app", "/Applications/Shottr.app"]
@@ -309,6 +258,3 @@ killall Dock
 "~/Library/Application Support/Code - Insiders/User/settings.json/shared" = { source = "~/.dotfiles/templates/editors/settings.jsonc", merge = true, format = "jsonc", template = "tera" }
 "~/Library/Application Support/Code - Insiders/User/settings.json/editor" = { source = "~/.dotfiles/templates/editors/vscode.json", merge = true, format = "jsonc" }
 "~/Library/Application Support/Code - Insiders/User/settings.json/terminal-env" = { source = "~/.dotfiles/templates/editors/vscode-insiders-env.json", merge = true, format = "jsonc" }
-
-# Claude Desktop uses a separate MCP config from Claude Code.
-"~/Library/Application Support/Claude/claude_desktop_config.json/atuin" = { source = "~/.dotfiles/templates/agents/atuin-mcp.json", merge = true, template = "tera" }

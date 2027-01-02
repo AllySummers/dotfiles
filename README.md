@@ -57,15 +57,14 @@ mise run agent:setup  # skills, shared instructions, hooks, Atuin MCP and mod, C
 mise run agent:hooks  # only the recording hooks and the Codex notification
 ```
 
-Atuin MCP is configured for Codex, Claude Code and Copilot, plus Claude Desktop
-on macOS and Windows. Context7 may open a browser for authentication. Restart
-agents after setup, and rerun `agent:setup` after upgrading Atuin to update its
-mod.
+Atuin MCP is configured for Codex, Claude Code and Copilot. Context7 may open a
+browser for authentication. Restart agents after setup, and rerun `agent:setup`
+after upgrading Atuin to update its mod.
 Review new Codex hooks in Settings → Hooks or with `/hooks`.
 
 [Shared skills](agents/skills) are linked into `~/.agents/skills` and
 `~/.claude/skills` by `mise install`, so edits apply at once. To add one, create
-its directory and add it to `[skills]` in the global `config.toml`. Skills that
+its directory and add it to `[skills]` in `home/.config/mise/conf.d/agents.toml`. Skills that
 come with installed tools, such as hk and worktrunk, are linked too.
 
 The [shared disclosure instruction](agents/ai-disclosure.md)
@@ -135,7 +134,7 @@ Editor merge entries live in `home/.config/mise/config.<os>.toml`, loaded throug
 | macOS    | `~/Library/Application Support/<editor>/User/settings.json` |
 | Windows  | `~/AppData/Roaming/<editor>/User/settings.json` |
 
-`<editor>` is `Code` or `Code - Insiders`. Other platform-specific configuration lives in the matching `config.<os>.toml` file alongside the global `config.toml`.
+`<editor>` is `Code` or `Code - Insiders`. The global mise config keeps each topic in `conf.d/` (`tools.toml`, `dotfiles.toml`, `agents.toml`, `bootstrap.toml`, `git.toml`) and its tasks in `tasks/`. The matching `config.<os>.toml` holds only what `os = [...]` can't express, such as these settings files.
 
 Preview or apply only the editor settings on macOS:
 
@@ -188,7 +187,7 @@ stale.
 The Kitty asset is also linked to `~/.config/kitty/kitty.app.icns` so Kitty can
 apply it at startup.
 
-On macOS, formulae and applications are declared under `[bootstrap.packages]` in `config.macos.toml`; there is no Brewfile. Preview changes with `mise bootstrap packages apply --dry-run`, then install missing packages with `mise bootstrap packages apply`. Existing Homebrew-installed casks remain Homebrew-owned, so use Homebrew or the app updater to maintain them.
+On macOS, formulae and applications are declared under `[bootstrap.packages]` in `conf.d/bootstrap.toml`, each with `os = "macos"`; there is no Brewfile. Preview changes with `mise bootstrap packages apply --dry-run`, then install missing packages with `mise bootstrap packages apply`. Existing Homebrew-installed casks remain Homebrew-owned, so use Homebrew or the app updater to maintain them.
 
 ## machine-local overrides (not tracked)
 

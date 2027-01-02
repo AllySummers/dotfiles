@@ -1,0 +1,41 @@
+# Claude Code, Codex and Copilot: skills, instructions and config. The agent:*
+# tasks are in tasks/agent.toml and tasks/agent/.
+
+# Link skills after every install, and remove the links of deleted entries.
+[settings.skills]
+global_dirs = [".agents/skills", ".claude/skills"]
+auto_sync = true
+prune = true
+
+[dotfiles]
+# Shared agent instruction. Codex has one global file, so it gets a block there.
+"~/.claude/rules/ai-disclosure.md" = { source = "~/.dotfiles/agents/ai-disclosure.md", mode = "symlink" }
+"~/.copilot/instructions/ai-disclosure.instructions.md" = { source = "~/.dotfiles/agents/ai-disclosure.instructions.md.tera", mode = "template" }
+"~/.codex/AGENTS.md/ai-disclosure" = { source = "~/.dotfiles/agents/ai-disclosure.md", comment = "<!--" }
+"~/.copilot/agents" = { source = "~/.dotfiles/agents/copilot", mode = "symlink-each" }
+# Only the Atuin server entry is owned; preserve each client's other servers.
+"~/.claude.json/atuin" = { source = "~/.dotfiles/templates/agents/atuin-mcp.json", merge = true, template = "tera" }
+"~/.copilot/mcp-config.json/atuin" = { source = "~/.dotfiles/templates/agents/atuin-copilot-mcp.json", merge = true, template = "tera" }
+# mise only owns the keys in these files; the apps keep the rest.
+# With no `source`, a merge entry reads the target's path under dotfiles.root.
+"~/.codex/config.toml/shared" = { merge = true, template = "tera" }
+"~/.claude/settings.json/shared" = { merge = true }
+"~/.codex/keybindings.json" = { mode = "symlink" }
+
+# Agent skills. Local ones are linked, so edits apply at once.
+[skills]
+gh-stack.source = "github:github/gh-stack"
+pr-description.source = "path:~/.dotfiles/agents/skills/pr-description"
+capture-ui.source = "path:~/.dotfiles/agents/skills/capture-ui"
+address-pr-comments.source = "path:~/.dotfiles/agents/skills/address-pr-comments"
+address-feedback.source = "path:~/.dotfiles/agents/skills/address-feedback"
+write-better-comments.source = "path:~/.dotfiles/agents/skills/write-better-comments"
+clarify-docs.source = "path:~/.dotfiles/agents/skills/clarify-docs"
+simplify-code.source = "path:~/.dotfiles/agents/skills/simplify-code"
+simplify-tests.source = "path:~/.dotfiles/agents/skills/simplify-tests"
+code-review.source = "path:~/.dotfiles/agents/skills/code-review"
+triage-review-findings.source = "path:~/.dotfiles/agents/skills/triage-review-findings"
+
+[skills.orchestrate-claude]
+source = "path:~/.dotfiles/agents/skills/orchestrate-claude"
+dirs = [".agents/skills"]

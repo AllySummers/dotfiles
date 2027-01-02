@@ -1,0 +1,71 @@
+# Machine setup for `mise bootstrap`. Git settings are in git.toml, and macOS
+# login items, defaults and their hook are in config.macos.toml.
+
+[bootstrap.user]
+login_shell = "/bin/zsh"
+
+# System packages. Standalone CLI tools are in tools.toml. On Linux, each
+# manager that isn't installed is skipped, so one list covers apt, pacman and dnf.
+[bootstrap.packages]
+"apt:git" = { os = "linux" }
+"apt:curl" = { os = "linux" }
+"apt:zsh" = { os = "linux" }
+"apt:build-essential" = { os = "linux" }
+"apt:ca-certificates" = { os = "linux" }
+"pacman:git" = { os = "linux" }
+"pacman:curl" = { os = "linux" }
+"pacman:zsh" = { os = "linux" }
+"pacman:base-devel" = { os = "linux" }
+"pacman:ca-certificates" = { os = "linux" }
+"dnf:git" = { os = "linux" }
+"dnf:curl" = { os = "linux" }
+"dnf:zsh" = { os = "linux" }
+"dnf:make" = { os = "linux" }
+"dnf:gcc" = { os = "linux" }
+"dnf:ca-certificates" = { os = "linux" }
+
+# macOS: existing Homebrew-installed casks still use Homebrew or their own
+# updater. Homebrew also runs on Linux, so brew entries need os = "macos".
+# Homebrew formulae
+# "brew:bash" = { os = "macos" }
+# "brew:coreutils" = { os = "macos" }
+# "brew:diffutils" = { os = "macos" }
+# "brew:findutils" = { os = "macos" }
+# "brew:gawk" = { os = "macos" }
+# "brew:gnu-sed" = { os = "macos" }
+# "brew:gnu-tar" = { os = "macos" }
+# "brew:gnupg" = { os = "macos" }
+# "brew:gpatch" = { os = "macos" }
+# "brew:grep" = { os = "macos" }
+# "brew:gzip" = { os = "macos" }
+# "brew:iperf3" = { os = "macos" }
+# "brew:less" = { os = "macos" }
+# "brew:make" = { os = "macos" }
+# "brew:nano" = { os = "macos" }
+# "brew:wget" = { os = "macos" }
+# "brew:zip" = { os = "macos" }
+# "brew:zsh" = { os = "macos" }
+# "brew:git" = { os = "macos" }
+# "brew:ffmpeg-full" = { os = "macos" }
+# "brew:pkgconf" = { os = "macos" }
+
+# # Applications
+# "brew-cask:docker-desktop" = { os = "macos" }
+# "brew-cask:firefox" = { os = "macos" }
+# "brew-cask:git-credential-manager" = { os = "macos" }
+# "brew-cask:visual-studio-code" = { os = "macos" }
+# "brew-cask:visual-studio-code@insiders" = { os = "macos" }
+# "brew-cask:betterdisplay" = { os = "macos" }
+# "brew-cask:1password@beta" = { os = "macos" }
+# "brew-cask:alt-tab" = { os = "macos" }
+# "brew-cask:bettertouchtool" = { os = "macos" }
+# "brew-cask:chatgpt" = { os = "macos" }
+# "brew-cask:discord" = { os = "macos" }
+# "brew-cask:google-chrome" = { os = "macos" }
+# "brew-cask:google-chrome@canary" = { os = "macos" }
+# "brew-cask:kitty" = { os = "macos" }
+# # Not currently installed; enable only if LastPass is needed again.
+# # "brew-cask:lastpass" = { os = "macos" }
+# "brew-cask:linearmouse" = { os = "macos" }
+# "brew-cask:shottr" = { os = "macos" }
+# "brew-cask:spotify" = { os = "macos" }

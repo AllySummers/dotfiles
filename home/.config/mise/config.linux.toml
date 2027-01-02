@@ -1,23 +1,5 @@
-# ── Bootstrap: system packages (Linux) ───────────────────────────────────────
-# brew/brew-cask packages live in config.macos.toml (loaded on macOS only).
-
-[bootstrap.packages]
-"apt:git" = "latest"
-"apt:curl" = "latest"
-"apt:zsh" = "latest"
-"apt:build-essential" = "latest"
-"apt:ca-certificates" = "latest"
-"pacman:git" = "latest"
-"pacman:curl" = "latest"
-"pacman:zsh" = "latest"
-"pacman:base-devel" = "latest"
-"pacman:ca-certificates" = "latest"
-"dnf:git" = "latest"
-"dnf:curl" = "latest"
-"dnf:zsh" = "latest"
-"dnf:make" = "latest"
-"dnf:gcc" = "latest"
-"dnf:ca-certificates" = "latest"
+# Loaded by mise on Linux only (requires auto_env = true in ~/.config/mise/miserc.toml).
+# Holds only what `os = [...]` can't express. Linux packages are in conf.d/bootstrap.toml.
 
 # Editor settings: merge shared settings and app overrides.
 [dotfiles]

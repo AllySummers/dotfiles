@@ -4,9 +4,6 @@
 [tool_alias]
 graphite.backend = "npm:@withgraphite/graphite-cli"
 
-[vars]
-agent_paths_os = '"~/AppData/Roaming/Claude"'
-
 [task_config]
 shell = "mise"
 
@@ -18,6 +15,3 @@ shell = "mise"
 "~/AppData/Roaming/Code - Insiders/User/settings.json/shared" = { source = "~/.dotfiles/templates/editors/settings.jsonc", merge = true, format = "jsonc", template = "tera" }
 "~/AppData/Roaming/Code - Insiders/User/settings.json/editor" = { source = "~/.dotfiles/templates/editors/vscode.json", merge = true, format = "jsonc" }
 "~/AppData/Roaming/Code - Insiders/User/settings.json/terminal-env" = { source = "~/.dotfiles/templates/editors/vscode-insiders-env.json", merge = true, format = "jsonc" }
-
-# Claude Desktop uses a separate MCP config from Claude Code.
-"~/AppData/Roaming/Claude/claude_desktop_config.json/atuin" = { source = "~/.dotfiles/templates/agents/atuin-mcp.json", merge = true, template = "tera" }
