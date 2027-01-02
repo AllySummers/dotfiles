@@ -143,6 +143,10 @@ version = "latest"
 lazy = true
 lazy_bins = ["gt"]
 
+[tools.fnox]
+version = "latest"
+lazy = true
+
 # [tools."http:blacksmith"]
 # version = "0.7.109"
 # os = ["linux", "macos"]
