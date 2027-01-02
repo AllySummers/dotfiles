@@ -1,11 +1,15 @@
 # Global mise config. Each topic has a file in conf.d/ (tools, dotfiles, agents,
-# bootstrap, git), and tasks live in tasks/. config.<os>.toml holds only what
-# can't be limited with `os = [...]`, such as file edits whose paths differ by OS.
+# bootstrap, git), and tasks live in tasks/. config.<os>.toml holds what one
+# entry can't limit to an OS itself (tools and packages take `os`, whole-file
+# dotfiles take `variants`), such as file edits whose paths differ by OS.
 # conf.d loads first, so a key set here would override the same key there.
 min_version = "2026.12.21"
 
 [settings]
 experimental = true
+# .zshrc runs compinit after `mise activate`. Without this, activation runs its
+# own compinit first and writes ~/.zcompdump.
+packslip.compinit = false
 
 # New entries from `mise use -g`, `mise bootstrap packages use --global` and
 # `mise dot add` go to these files instead of this one.

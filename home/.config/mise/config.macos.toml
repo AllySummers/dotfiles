@@ -1,6 +1,6 @@
 # Loaded by mise on macOS only (requires auto_env = true in ~/.config/mise/miserc.toml).
-# Holds only what `os = [...]` can't express: macOS settings, the icons task,
-# and file edits whose paths differ by OS. Homebrew packages are in
+# Holds what one entry can't limit to macOS itself: macOS settings, the icons
+# task, and file edits whose paths differ by OS. Homebrew packages are in
 # conf.d/bootstrap.toml, and macOS-only tools in conf.d/tools.toml.
 
 # ── Bootstrap: login items ────────────────────────────────────────────────────
@@ -36,6 +36,7 @@ ApplePressAndHoldEnabled = false
 KeyRepeat = 6
 InitialKeyRepeat = 35
 # Locale / language
+AppleLanguages = ["en-US", "en-AU"]
 AppleLocale = "en_US@rg=auzzzz"
 AppleMeasurementUnits = "Centimeters"
 AppleMetricUnits = true
@@ -87,7 +88,7 @@ OpenWindowForNewRemovableDisk = true
 
 [bootstrap.settings.macos.defaults."com.apple.screencapture"]
 type = "png"
-location = "~/Pictures/macos screenshots"  # ~ not expanded by mise; status shows false "differs" but apply is correct
+location = "{{ env.HOME }}/Pictures/macos screenshots"
 target = "file"
 disable-shadow = true
 
@@ -181,12 +182,7 @@ EnableTiledWindowMargins = false
 [bootstrap.settings.macos.defaults."com.apple.spaces"]
 spans-displays = true
 
-# Arrays aren't in the schema for the `defaults` table, so use defaults_entries
-[[bootstrap.settings.macos.defaults_entries]]
-domain = "NSGlobalDomain"
-key = "AppleLanguages"
-value = ["en-US", "en-AU"]
-
+# host = "current" (the per-host ByHost preference) needs an explicit entry.
 [[bootstrap.settings.macos.defaults_entries]]
 domain = "com.apple.ImageCapture"
 key = "disableHotPlug"
@@ -194,44 +190,67 @@ host = "current"
 value = true
 
 # ── Bootstrap: hooks ──────────────────────────────────────────────────────────
+# mise only reminds you to relaunch apps after writing their defaults, and has
+# no setting for file flags or LaunchServices, so these stay as commands.
+# Bootstrap stops at a failing hook, so a killall with nothing to kill must not fail.
 [bootstrap.hooks.post-defaults]
 run = [
-  # "mkdir -p \"$HOME/Pictures/macos screenshots\"",
-  # "defaults write com.apple.screencapture location -string \"$HOME/Pictures/macos screenshots\"", # set by mise
   "chflags nohidden ~/Library && xattr -d com.apple.FinderInfo ~/Library 2>/dev/null || true",
   "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -r -domain local -domain system -domain user",
-  "killall Finder",
-  "killall SystemUIServer",
+  "killall Finder || true",
+  "killall SystemUIServer || true",
 ]
 
-# ── Bootstrap: system-level settings (requires sudo) ─────────────────────────
-# Run manually: mise run bootstrap:macos-system
-# These cannot be expressed declaratively — they use nvram, pmset, systemsetup,
-# sudo defaults write to system paths, and mdutil.
-# [tasks."bootstrap:macos-system"]
-# description = "Apply system-level macOS settings (requires sudo)"
+# The screenshot folder set in com.apple.screencapture above. Directories are
+# created before the defaults step.
+[bootstrap.directories."~/Pictures/macos screenshots"]
+
+# ── Bootstrap: system-level settings (require sudo) ──────────────────────────
+# mise runs the sudo commands itself, and only for values that differ.
+[bootstrap.settings.host]
+timezone = "Australia/Sydney"
+
+# pmset -a keys, applied to every power source. Status reports a key this Mac
+# doesn't have (newer Macs split standbydelay into high and low) as unsupported.
+[bootstrap.settings.macos.power]
+displaysleep = 15
+standbydelay = 86400
+hibernatemode = 0
+
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.windowserver"
+key = "DisplayResolutionEnabled"
+scope = "system"  # /Library/Preferences, for every user
+value = true
+
+# mdutil -a -i on: every volume, not only /.
+[bootstrap.settings.macos.spotlight]
+indexing = true
+
+# Not applied: uncomment to run these as root on every bootstrap. mise has no
+# setting for them, and the power table can't give the charger and the battery
+# different sleep values, so those stay pmset -c and -b commands.
+# [bootstrap.hooks.post-user]
+# description = "Apply system settings mise has no setting for"
+# run_as = "root"
 # run = """
-# sudo nvram SystemAudioVolume=" "
-# sudo systemsetup -settimezone "Australia/Sydney" > /dev/null
-# sudo pmset -a displaysleep 15
-# sudo pmset -a standbydelay 86400
-# sudo systemsetup -setcomputersleep Off > /dev/null
-# sudo pmset -a hibernatemode 0
-# sudo pmset -c sleep 0
-# sudo pmset -b sleep 10
-# sudo defaults write /Library/Preferences/com.apple.windowserver DisplayResolutionEnabled -bool true
-# sudo defaults write /.Spotlight-V100/VolumeConfiguration Exclusions -array "/Volumes"
-# sudo mdutil -i on / > /dev/null
-# sudo mdutil -E / > /dev/null
-# sudo chflags nohidden /Volumes
+# nvram SystemAudioVolume=" "
+# pmset -c sleep 0
+# pmset -b sleep 10
+# defaults write /.Spotlight-V100/VolumeConfiguration Exclusions -array "/Volumes"
+# chflags nohidden /Volumes
 # """
+# To rebuild the Spotlight index, run `sudo mdutil -E /` once by hand: as a
+# hook it would rebuild the index on every bootstrap.
 
 # Finder custom icons are separate from the apps' bundled resources.
 # Reapply after app updates if the updater removes the custom icon.
 [tasks.icons]
 description = "Apply custom icons to VS Code, Insiders and Kitty, then restart the Dock"
 tags = ["bootstrap"]
-run_windows = []  # mise validates that this task has a Windows equivalent, even though it doesn't actually run on Windows
+# `mise tasks validate` flags the POSIX ${…:?} below in a task with no Windows
+# form. This file only loads on macOS; an empty run_windows skips Windows.
+run_windows = []
 run = '''
 set -e
 assets="$HOME/.dotfiles/assets"

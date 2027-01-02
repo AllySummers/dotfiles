@@ -4,25 +4,17 @@
 [bootstrap.user]
 login_shell = "/bin/zsh"
 
-# System packages. Standalone CLI tools are in tools.toml. On Linux, each
-# manager that isn't installed is skipped, so one list covers apt, pacman and dnf.
+# System packages. Standalone CLI tools are in tools.toml. A key without a
+# manager prefix installs with the distribution's manager (apt, dnf, pacman…);
+# `names` renames it for one manager. Without os = "linux", macOS would use brew.
 [bootstrap.packages]
-"apt:git" = { os = "linux" }
-"apt:curl" = { os = "linux" }
-"apt:zsh" = { os = "linux" }
-"apt:build-essential" = { os = "linux" }
-"apt:ca-certificates" = { os = "linux" }
-"pacman:git" = { os = "linux" }
-"pacman:curl" = { os = "linux" }
-"pacman:zsh" = { os = "linux" }
-"pacman:base-devel" = { os = "linux" }
-"pacman:ca-certificates" = { os = "linux" }
-"dnf:git" = { os = "linux" }
-"dnf:curl" = { os = "linux" }
-"dnf:zsh" = { os = "linux" }
+git = { os = "linux" }
+curl = { os = "linux" }
+zsh = { os = "linux" }
+ca-certificates = { os = "linux" }
+build-essential = { os = "linux", names = { pacman = "base-devel", dnf = "gcc" } }
+# dnf has no build-essential group to map to, so make is listed on its own.
 "dnf:make" = { os = "linux" }
-"dnf:gcc" = { os = "linux" }
-"dnf:ca-certificates" = { os = "linux" }
 
 # macOS: existing Homebrew-installed casks still use Homebrew or their own
 # updater. Homebrew also runs on Linux, so brew entries need os = "macos".

@@ -30,5 +30,6 @@ relative_symlinks = true
 
 # Whole files (symlinked from ~/.dotfiles/home).
 "~/.config/kitty/kitty.conf" = { mode = "symlink" }
-"~/.config/kitty/kitty.app.icns" = { source = "~/.dotfiles/assets/kitty-icon/neue_outrun.icns", mode = "symlink" }
-"~/.config/linearmouse/linearmouse.json" = { mode = "symlink" }
+# Dotfile entries take no `os` key; a variant with only a selector limits one.
+"~/.config/kitty/kitty.app.icns" = { source = "~/.dotfiles/assets/kitty-icon/neue_outrun.icns", mode = "symlink", variants = [{ os = "macos" }] }
+"~/.config/linearmouse/linearmouse.json" = { mode = "symlink", variants = [{ os = "macos" }] }
